@@ -1,129 +1,137 @@
-/*========== Menu Icon Navbar ==========*/
-const menuIcon = document.querySelector('#menu-icon');
-const navbar = document.querySelector('.navbar');
+document.documentElement.classList.add('js');
 
-if (menuIcon && navbar) {
-  menuIcon.onclick = () => {
-    menuIcon.classList.toggle('bx-x');
-    navbar.classList.toggle('active');
-  };
+function initNav() {
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+  if (!navLinks.length) return;
+
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  function setActive(id) {
+    for (const link of navLinks) {
+      if (link.getAttribute('href') === `#${id}`) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function updateFromScroll() {
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      setActive(sections[sections.length - 1].id);
+      return;
+    }
+    const threshold = window.innerHeight * 0.65;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= threshold) {
+        current = section;
+      }
+    }
+    if (current) {
+      setActive(current.id);
+    }
+  }
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateFromScroll();
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+
+  for (const link of navLinks) {
+    link.addEventListener('click', () => {
+      const targetId = link.getAttribute('href').slice(1);
+      setActive(targetId);
+    });
+  }
+
+  updateFromScroll();
 }
 
-/*========== Scroll Sections Active Link ==========*/
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('header nav a');
+function initLanyard() {
+  const lanyard = document.getElementById('lanyard');
+  const swingEl = lanyard ? lanyard.querySelector('.lanyard__swing') : null;
+  if (!lanyard || !swingEl) return;
 
-window.onscroll = () => {
-  const scrollY = window.scrollY;
+  lanyard.addEventListener('click', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    lanyard.classList.remove('is-swinging');
+    void lanyard.offsetWidth;
+    lanyard.classList.add('is-swinging');
+  });
 
-  // Aktifkan link navbar saat scroll
-  sections.forEach(sec => {
-    const offset = sec.offsetTop - 150;
-    const height = sec.offsetHeight;
-    const id = sec.getAttribute('id');
-
-    if (scrollY >= offset && scrollY < offset + height) {
-      navLinks.forEach(link => link.classList.remove('active'));
-      const currentLink = document.querySelector(`header nav a[href*="${id}"]`);
-      if (currentLink) currentLink.classList.add('active');
+  swingEl.addEventListener('animationend', (event) => {
+    if (event.animationName === 'swing') {
+      lanyard.classList.remove('is-swinging');
     }
   });
+}
 
-  // Auto-close navbar saat scroll (di mobile)
-  if (menuIcon && navbar) {
-    menuIcon.classList.remove('bx-x');
-    navbar.classList.remove('active');
+function initImageFallback() {
+  const images = document.querySelectorAll('img');
+  for (const img of images) {
+    const parent = img.parentElement;
+    if (!parent) continue;
+
+    const syncState = () => {
+      const isHidden = img.hidden;
+      const isBroken = img.complete && img.naturalWidth === 0;
+      img.classList.toggle('is-broken', isBroken);
+      if (!isHidden) {
+        parent.classList.toggle('has-broken-image', isBroken);
+      }
+    };
+
+    img.addEventListener('error', syncState);
+    img.addEventListener('load', syncState);
+    syncState();
   }
-};
-
-/*========== Swiper (Optional) ==========*/
-if (typeof Swiper !== 'undefined') {
-  const swiper = new Swiper(".mySwiper", {
-    slidesPerView: 1,
-    spaceBetween: 50,
-    loop: true,
-    grabCursor: true,
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-  });
 }
 
-/*========== Dark Light Mode ==========*/
-const darkModeIcon = document.querySelector('#darkMode-icon');
+function initPhotoCycle(button) {
+  if (!button) return;
+  const imgs = Array.from(button.querySelectorAll('img'));
+  const counter = document.getElementById('photoCount');
+  if (!imgs.length) return;
 
-if (darkModeIcon) {
-  darkModeIcon.onclick = () => {
-    darkModeIcon.classList.toggle('bx-sun');
-    document.body.classList.toggle('dark-mode');
-  };
-}
+  let index = imgs.findIndex((img) => !img.hidden);
+  if (index < 0) index = 0;
 
-/*========== Scroll Reveal ==========*/
-if (typeof ScrollReveal !== 'undefined') {
-  ScrollReveal({
-    distance: '80px',
-    duration: 2000,
-    delay: 200
-  });
-
-  ScrollReveal().reveal('.home-content, .heading, lanyard-container', { origin: 'top' });
-  ScrollReveal().reveal('.home-img img, .project-box, .contact form', { origin: 'bottom' });
-  ScrollReveal().reveal('.home-content h1, .card', { origin: 'left' });
-  ScrollReveal().reveal('.home-content h3, .home-content p, .about-content', { origin: 'right' });
-}
-
-/*========== Lanyard Animations ==========*/
-const lanyard = document.getElementById('lanyard');
-const card = document.getElementById('cardWrapper');
-
-if (lanyard) {
-  // Idle goyang
-  gsap.to(lanyard, {
-    rotate: 2,
-    duration: 2,
-    yoyo: true,
-    repeat: -1,
-    ease: "sine.inOut",
-  });
-
-  // Masuk dari atas
-  gsap.from(lanyard, {
-    y: -150,
-    opacity: 0,
-    duration: 1.2,
-    ease: "elastic.out(1, 0.5)"
-  });
-
-  // Parallax mouse
-  document.addEventListener("mousemove", (e) => {
-    const x = (e.clientX - window.innerWidth / 2) / 30;
-    const y = (e.clientY - window.innerHeight / 2) / 30;
-    gsap.to(lanyard, {
-      x,
-      y,
-      duration: 0.5,
-      ease: "power2.out"
+  function render() {
+    imgs.forEach((img, i) => {
+      img.hidden = i !== index;
     });
+    const activeImg = imgs[index];
+    const isBroken = activeImg.complete && activeImg.naturalWidth === 0;
+    activeImg.classList.toggle('is-broken', isBroken);
+    button.classList.toggle('has-broken-image', isBroken);
+    if (counter) {
+      counter.textContent = `${index + 1} / ${imgs.length}`;
+    }
+  }
+
+  button.addEventListener('click', () => {
+    index = (index + 1) % imgs.length;
+    render();
   });
+
+  render();
 }
 
-if (card) {
-  card.addEventListener("click", () => {
-    card.classList.toggle("flipped");
-  });
-}
-
-const stack = document.getElementById("photoStack");
-
-    stack.addEventListener("click", () => {
-    // Ambil elemen pertama (terdepan)
-    const first = stack.children[0];
-    // Geser ke belakang (paling akhir)
-    stack.appendChild(first);
+document.addEventListener('DOMContentLoaded', () => {
+  initNav();
+  initLanyard();
+  initImageFallback();
+  initPhotoCycle(document.getElementById('photoCycle'));
 });

@@ -1,205 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio.</title>
-
-    <link rel="stylesheet" href="assets/css/style.css" />
-
-    <!-- swiper css -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-
-    <!-- box icons -->
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio AN. | Angela Nazareta</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
 </head>
-
 <body>
-    <header class="header">
-        <a href="#" class="logo">Portfolio.</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand">Portfolio AN.</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#home" aria-current="true">Home</a>
+        <a href="#about">About</a>
+        <a href="#project">Project</a>
+        <a href="#certificate">Experience</a>
+      </nav>
+    </div>
+  </header>
 
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#project">Project</a>
-            <a href="#contact">Contact</a>
-        </nav>
+  <main>
+    <section id="home" class="section section--home">
+      <div class="home-inner">
+        <div class="home-content">
+          <p class="home-greeting">Hello, I am</p>
+          <h1 class="home-name">Angela Nazareta</h1>
+          <p class="home-lead">I'm an informatics engineering student who has a high level of curiosity and the ability to adapt quickly.</p>
 
-        <div class="bx bx-moon" id="darkMode-icon"></div>
+          <div class="social-links">
+            <a href="https://instagram.com/aglnzrt?igshid=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="bx bxl-instagram-alt" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/zaretna" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <i class="bx bxl-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/angela-nazareta-2476a2289/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="bx bxl-linkedin" aria-hidden="true"></i>
+            </a>
+          </div>
 
-        <div class="bx bx-menu" id="menu-icon"></div>
-    </header>
+          <a href="https://drive.google.com/file/d/1jV2I1cLwFIdr12-cGtdEvhwZViJmerSn/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-cv">Curriculum Vitae</a>
+        </div>
 
-    <!-- Home Page -->
-    <section class="home" id="home">
-        <div class="home-container">
-            <div class="lanyard-container" id="lanyard">
-                <div class="lanyard-bg"></div> 
-                <div class="lanyard-string"></div>
-
-                <div class="card-wrapper" id="cardWrapper">
-                    <!-- Sisi Depan -->
-                    <div class="card-face card-front">
-                        <img src="assets/imgs/20250630_1407_Casual Night Selfie_remix_01jyztgw6jeppbz2p1br0y18bf.png" alt="Foto Kamu" />
-                        <h2>Angela Nazareta</h2>
-                        <p>Web Developer</p>
-                    </div>
-
-                    <!-- Sisi Belakang -->
-                    <div class="card-face card-back">
-                    </div>
-                </div>
-            </div>
-
-            <div class="home-content">
-                <h3>Hello, I am</h3>
-                <h1>Angela Nazareta</h1>
-                <p>I'm an informatics engineering student who has a high level of curiosity and the ability to adapt quickly.</p>
-
-                <div class="social-media">
-                    <a href="https://instagram.com/aglnzrt?igshid=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer">
-                        <i class="bx bxl-instagram-alt"></i>
-                    </a>
-                    <a href="https://github.com/zaretna" target="_blank" rel="noopener noreferrer">
-                        <i class="bx bxl-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/angela-nazareta-2476a2289/" target="_blank" rel="noopener noreferrer">
-                        <i class="bx bxl-linkedin"></i>
-                    </a>
-                </div>
-
-
-                <a href="https://drive.google.com/file/d/1jV2I1cLwFIdr12-cGtdEvhwZViJmerSn/view?usp=drive_link" class="btn">Download CV</a>
-            </div>
-
-        </div> 
+        <div class="home-visual">
+          <button type="button" id="lanyard" class="lanyard" aria-label="Swing the ID card">
+            <span class="lanyard__swing">
+              <span class="lanyard__strap" aria-hidden="true"></span>
+              <span class="lanyard__card">
+                <span class="lanyard__frame">
+                  <img src="assets/imgs/a1.webp" alt="Angela Nazareta" width="1200" height="1600" fetchpriority="high">
+                  <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- About Page -->
-    <section class="about" id="about">
-        <div class="card">
-            <div class="card-container">
-                <div class="stack" id="photoStack">
-                    <img src="assets/imgs/a1.jpg" alt="Photo 1">
-                    <img src="assets/imgs/a2.jpg" alt="Photo 2">
-                    <img src="assets/imgs/tiga.png" alt="Photo 3">
-                </div>
-            </div>
+    <section id="about" class="section section--about">
+      <div class="section-inner about-grid">
+        <div class="about-photo-wrap">
+          <button type="button" id="photoCycle" class="photo-cycle" aria-label="Show next photo">
+            <img src="assets/imgs/a2.webp" alt="Angela Nazareta outdoors" width="1200" height="1610" data-pos="center">
+            <img src="assets/imgs/tiga.webp" alt="Angela Nazareta smiling" width="1200" height="1800" data-pos="mid" hidden>
+            <img src="assets/imgs/a1.webp" alt="Angela Nazareta portrait" width="1200" height="1600" data-pos="high" hidden>
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+          </button>
+          <p class="photo-hint"><span id="photoCount" aria-live="polite">1 / 3</span> Click the photo to see the next one.</p>
         </div>
 
         <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <h3>Hi there, welcome to my website! I'm Angela, a passionate web developer who enjoys learning new technologies and solving problems with code!</h3>
-            <p>This website is my personal blog where I share my passion for Web Development, with a strong focus on Frontend. <br><br>
-            I love building clean, responsive, and user-friendly interfaces that bring ideas to life in the browser.
-            I created this space not only to document what I’ve learned, but also to connect with others who share the same enthusiasm for the web. 
-            Whether you're a fellow developer, a recruiter, or someone curious about frontend development, I hope my posts offer you insights and inspiration.<br><br>
-            If you’re looking for someone passionate about frontend development and always eager to grow, feel free to reach out. Let’s connect!
-            </p>
+          <h2 class="section-title">About Me</h2>
+          <h3 class="about-lead">Hi there, welcome to my website! I'm Angela, a passionate web developer who enjoys learning new technologies and solving problems with code!</h3>
+          <p>This website is my personal blog where I share my passion for Web Development, with a strong focus on Frontend.</p>
+          <p>I love building clean, responsive, and user-friendly interfaces that bring ideas to life in the browser. I created this space not only to document what I’ve learned, but also to connect with others who share the same enthusiasm for the web. Whether you're a fellow developer, a recruiter, or someone curious about frontend development, I hope my posts offer you insights and inspiration.</p>
+          <p>If you’re looking for someone passionate about frontend development and always eager to grow, feel free to reach out. Let’s connect!</p>
         </div>
+
+        <div class="about-education">
+          <h2 class="section-title">Education</h2>
+          <ol class="edu-timeline">
+            <li class="edu-item">
+              <span class="edu-school">SMAN 93 Jakarta (MIPA)</span>
+              <span class="edu-year">2018 - 2022</span>
+            </li>
+            <li class="edu-item">
+              <span class="edu-school">Universitas Indraprasta PGRI<br>Teknik Informatika</span>
+              <span class="edu-year">2022 - 2026</span>
+            </li>
+          </ol>
+        </div>
+      </div>
     </section>
 
-    <!-- Project Page -->
-    <section class="project" id="project">
-        <h2 class="heading">Latest <span>Project</span></h2>
-
-        <div class="project-container">
-            <div class="project-box">
-                <img src="assets/imgs/analis.jpg" alt="">
-
-                <div class="project-layer">
-                    <h4>Data Analyst</h4>
-                    <p>Sales data visualization.</p>
-                    <a href="https://docs.google.com/spreadsheets/d/1CD3MWo2LU0YWyOkvVEQcymEKH3QiJh04/edit?usp=drive_link&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="project-box">
-                <img src="assets/imgs/web.jpg" alt="">
-
-                <div class="project-layer">
-                    <h4>Web-Based Waste Sorting</h4>
-                    <p>Website regarding information on waste processing equipment.</p>
-                    <a href="https://zaretna.github.io/" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="project-box">
-                <img src="assets/imgs/web.jpg" alt="">
-
-                <div class="project-layer">
-                    <h4>Web-Based Employee System</h4>
-                    <p>A web application developed to manage employee data, record daily attendance, and handle leave requests.</p>
-                    <a href="https://si-kepegawaian.infinityfreeapp.com/pages/beranda.php" target="_blank" rel="noopener noreferrer"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="project-box">
-                <img src="images/portfolio4.jpg" alt="">
-
-                <div class="project-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="project-box">
-                <img src="images/portfolio5.jpg" alt="">
-
-                <div class="project-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="project-box">
-                <img src="images/portfolio6.jpg" alt="">
-
-                <div class="project-layer">
-                    <h4>Web Design</h4>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Similique, ipsam est.</p>
-                    <a href="#"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-        </div>
+    <section id="project" class="section section--project">
+      <div class="section-inner">
+        <h2 class="section-title">My Project</h2>
+      </div>
     </section>
 
-    <!-- Contact Page -->
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me!</span></h2>
-
-        <form action="#">
-            <div class="input-box">
-                <input type="text" placeholder="Full Name">
-                <input type="email" placeholder="Email Address">
-            </div>
-            <div class="input-box">
-                <input type="number" placeholder="Mobile Number">
-                <input type="text" placeholder="Email Subject">
-            </div>
-            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
+    <section id="certificate" class="section section--certificate">
+      <div class="section-inner">
+        <h2 class="section-title">Certificate</h2>
+      </div>
     </section>
+  </main>
 
-    <!-- footer design -->
-    <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy; 2024 | @aglnzrt</p>
-        </div>
-
-        <div class="footer-iconTop">
-            <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
-        </div>
-    </footer>
-
-    <!-- scroll reveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!-- swiper js -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-    
-    <!-- Custom js -->
-    <script src="assets/js/script.js"></script>
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 | @aglnzrt</p>
+  </footer>
 </body>
 </html>
