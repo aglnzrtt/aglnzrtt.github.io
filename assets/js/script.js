@@ -64,8 +64,26 @@ function initLanyard() {
   const swingEl = lanyard ? lanyard.querySelector('.lanyard__swing') : null;
   if (!lanyard || !swingEl) return;
 
+  const reducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  lanyard.addEventListener('mousemove', (event) => {
+    if (reducedMotion()) return;
+    const rect = lanyard.getBoundingClientRect();
+    const normX = ((event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2));
+    const clamped = Math.max(-1, Math.min(1, normX));
+    // Cursor from left (-1) pushes card right (+6deg)
+    lanyard.style.setProperty('--tilt', `${(-clamped * 6).toFixed(2)}deg`);
+  });
+
+  lanyard.addEventListener('mouseleave', () => {
+    lanyard.style.setProperty('--tilt', '0deg');
+  });
+
   lanyard.addEventListener('click', () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const flipped = lanyard.classList.toggle('is-flipped');
+    lanyard.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    if (reducedMotion()) return;
     lanyard.classList.remove('is-swinging');
     void lanyard.offsetWidth;
     lanyard.classList.add('is-swinging');
@@ -76,6 +94,36 @@ function initLanyard() {
       lanyard.classList.remove('is-swinging');
     }
   });
+}
+
+function initSectionReveal() {
+  const sections = Array.from(document.querySelectorAll('main .section'));
+  if (!sections.length) return;
+
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const s of sections) s.classList.add('is-visible');
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.08 }
+  );
+
+  for (const section of sections) {
+    if (section.id === 'home') {
+      section.classList.add('is-visible');
+    } else {
+      observer.observe(section);
+    }
+  }
 }
 
 function initImageFallback() {
@@ -162,16 +210,21 @@ function initCarousel(root) {
     };
   }
 
-  function render() {
+  function render(direction) {
     const { all, matching } = getMatching();
     if (index >= matching.length) index = 0;
 
     for (const card of all) {
       card.hidden = true;
+      card.removeAttribute('data-dir');
     }
 
     if (matching.length > 0) {
-      matching[index].hidden = false;
+      const active = matching[index];
+      if (direction) {
+        active.setAttribute('data-dir', direction);
+      }
+      active.hidden = false;
     }
 
     if (emptyEl) {
@@ -188,7 +241,7 @@ function initCarousel(root) {
       const { matching } = getMatching();
       if (matching.length <= 1) return;
       index = (index - 1 + matching.length) % matching.length;
-      render();
+      render('prev');
     });
   }
 
@@ -197,17 +250,17 @@ function initCarousel(root) {
       const { matching } = getMatching();
       if (matching.length <= 1) return;
       index = (index + 1) % matching.length;
-      render();
+      render('next');
     });
   }
 
-  render();
+  render('');
 
   return {
     setCategory(category) {
       currentCategory = category || 'all';
       index = 0;
-      render();
+      render('next');
     },
   };
 }
@@ -241,6 +294,7 @@ function initCertificates(root) {
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initLanyard();
+  initSectionReveal();
   initImageFallback();
   initPhotoCycle(document.getElementById('photoCycle'));
 

@@ -53,13 +53,25 @@
         </div>
 
         <div class="home-visual">
-          <button type="button" id="lanyard" class="lanyard" aria-label="Swing the ID card">
-            <span class="lanyard__swing">
-              <span class="lanyard__strap" aria-hidden="true"></span>
-              <span class="lanyard__card">
-                <span class="lanyard__frame">
-                  <img src="assets/imgs/a1.webp" alt="Angela Nazareta" width="1200" height="1600" fetchpriority="high">
-                  <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+          <button type="button" id="lanyard" class="lanyard" aria-label="Flip and swing the ID card" aria-pressed="false">
+            <span class="lanyard__tilt">
+              <span class="lanyard__swing">
+                <span class="lanyard__strap" aria-hidden="true"></span>
+                <span class="lanyard__card">
+                  <span class="lanyard__flipper">
+                    <span class="lanyard__face lanyard__face--front">
+                      <span class="lanyard__frame">
+                        <img src="assets/imgs/a1.webp" alt="Angela Nazareta" width="1200" height="1600" fetchpriority="high">
+                        <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+                      </span>
+                    </span>
+                    <span class="lanyard__face lanyard__face--back">
+                      <span class="lanyard__frame">
+                        <img src="assets/imgs/bc.jpg" alt="ID card back design" width="600" height="800">
+                        <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+                      </span>
+                    </span>
+                  </span>
                 </span>
               </span>
             </span>

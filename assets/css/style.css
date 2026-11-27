@@ -71,7 +71,7 @@ button:disabled {
 .header-inner {
   max-width: 1920px;
   margin: 0 auto;
-  padding: clamp(14px, calc(24 * var(--u)), 24px) clamp(20px, calc(75 * var(--u)), 75px);
+  padding: clamp(10px, calc(16 * var(--u)), 16px) clamp(20px, calc(75 * var(--u)), 75px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -79,7 +79,7 @@ button:disabled {
 }
 
 .brand {
-  font-size: clamp(20px, calc(36 * var(--u)), 36px);
+  font-size: clamp(18px, calc(28 * var(--u)), 28px);
   font-weight: 700;
   color: var(--text);
   text-decoration: none;
@@ -93,16 +93,16 @@ button:disabled {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: clamp(8px, calc(24 * var(--u)), 24px);
+  gap: clamp(6px, calc(16 * var(--u)), 16px);
 }
 
 .site-nav a {
-  font-size: clamp(16px, calc(32 * var(--u)), 32px);
+  font-size: clamp(15px, calc(22 * var(--u)), 22px);
   font-weight: 500;
   color: var(--text);
   text-decoration: none;
   min-height: 44px;
-  padding: 6px clamp(14px, calc(28 * var(--u)), 28px);
+  padding: 6px clamp(12px, calc(22 * var(--u)), 22px);
   border-radius: 999px;
   border: 2px solid transparent;
   display: inline-flex;
@@ -123,6 +123,17 @@ button:disabled {
 /* Sections */
 .section {
   scroll-margin-top: 88px;
+}
+
+html.js .section:not(#home) {
+  opacity: 0.01;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js .section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .section-inner {
@@ -260,6 +271,13 @@ button:disabled {
   justify-content: center;
 }
 
+.lanyard__tilt {
+  display: inline-flex;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: top center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .lanyard__swing {
   display: flex;
   flex-direction: column;
@@ -277,6 +295,26 @@ button:disabled {
 .lanyard__card {
   width: clamp(240px, calc(466 * var(--u)), 466px);
   height: clamp(310px, calc(604 * var(--u)), 604px);
+  perspective: 1200px;
+  display: block;
+}
+
+.lanyard__flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lanyard.is-flipped .lanyard__flipper {
+  transform: rotateY(180deg);
+}
+
+.lanyard__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
   background-color: var(--lanyard-card);
   border-radius: clamp(18px, calc(30 * var(--u)), 30px);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
@@ -284,6 +322,10 @@ button:disabled {
   align-items: center;
   justify-content: center;
   padding: clamp(20px, calc(47 * var(--u)), 47px);
+}
+
+.lanyard__face--back {
+  transform: rotateY(180deg);
 }
 
 .lanyard__frame {
@@ -348,10 +390,20 @@ button:disabled {
   html {
     scroll-behavior: auto;
   }
+  html.js .section:not(#home) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   .lanyard .lanyard__swing,
   .photo-cycle img,
   .project-card {
     animation: none !important;
+  }
+  .lanyard__tilt,
+  .lanyard__flipper {
+    transition: none !important;
+    transform: none !important;
   }
 }
 
@@ -586,6 +638,8 @@ html:not(.js) [data-next] {
 
 .carousel-stage {
   width: 100%;
+  overflow: hidden;
+  padding: 8px 4px 24px;
 }
 
 html:not(.js) .carousel {
@@ -645,7 +699,14 @@ html:not(.js) .carousel-stage {
   border-radius: clamp(16px, calc(25 * var(--u)), 25px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
   padding: clamp(20px, calc(48 * var(--u)), 48px) clamp(20px, calc(64 * var(--u)), 64px);
-  animation: cardEnter 0.24s ease-out;
+}
+
+.project-card[data-dir="next"] {
+  animation: slideFromRight 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card[data-dir="prev"] {
+  animation: slideFromLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes fadeIn {
@@ -653,14 +714,25 @@ html:not(.js) .carousel-stage {
   to { opacity: 1; }
 }
 
-@keyframes cardEnter {
+@keyframes slideFromRight {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateX(64px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-64px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -760,14 +832,16 @@ html:not(.js) .carousel-stage {
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, calc(48 * var(--u)), 48px);
+  gap: clamp(20px, calc(36 * var(--u)), 36px);
+  max-width: min(100%, 1040px);
+  margin: 0 auto;
 }
 
 .cert-card {
   display: flex;
   flex-direction: column;
   background-color: var(--card);
-  border-radius: clamp(24px, calc(48 * var(--u)), 48px);
+  border-radius: clamp(20px, calc(36 * var(--u)), 36px);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
   overflow: hidden;
   text-decoration: none;
