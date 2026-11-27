@@ -146,18 +146,22 @@ button:disabled {
 .section--home {
   min-height: calc(100vh - 80px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .home-inner {
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
-  padding: clamp(24px, calc(48 * var(--u)), 48px) clamp(20px, calc(120 * var(--u)), 120px) clamp(64px, calc(110 * var(--u)), 110px);
+  padding: 0 clamp(20px, calc(120 * var(--u)), 120px) clamp(64px, calc(110 * var(--u)), 110px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: start;
   gap: clamp(32px, calc(80 * var(--u)), 80px);
+}
+
+.home-content {
+  padding-top: clamp(32px, calc(120 * var(--u)), 120px);
 }
 
 .home-greeting {
@@ -240,7 +244,7 @@ button:disabled {
   background: none;
   border: 0;
   padding: 0;
-  margin-top: calc(-48 * var(--u));
+  margin-top: 0;
   display: inline-flex;
   justify-content: center;
 }
@@ -436,13 +440,14 @@ html:not(.js) [data-next] {
   position: relative;
   list-style: none;
   margin: 0;
-  padding: 8px 0 8px clamp(36px, calc(64 * var(--u)), 64px);
+  padding: 8px 0 8px clamp(44px, calc(72 * var(--u)), 72px);
 }
 
 .edu-timeline::before {
   content: "";
   position: absolute;
-  left: clamp(10px, calc(16 * var(--u)), 16px);
+  left: clamp(16px, calc(25 * var(--u)), 25px);
+  transform: translateX(-50%);
   top: 12px;
   bottom: 12px;
   width: clamp(10px, calc(20 * var(--u)), 20px);
@@ -464,7 +469,8 @@ html:not(.js) [data-next] {
 .edu-item::before {
   content: "";
   position: absolute;
-  left: calc(-1 * clamp(36px, calc(64 * var(--u)), 64px));
+  left: calc(-1 * clamp(44px, calc(72 * var(--u)), 72px) + clamp(16px, calc(25 * var(--u)), 25px));
+  transform: translateX(-50%);
   top: 4px;
   width: clamp(28px, calc(50 * var(--u)), 50px);
   height: clamp(28px, calc(50 * var(--u)), 50px);
@@ -613,7 +619,7 @@ html:not(.js) .carousel-stage {
   aspect-ratio: 914 / 350;
   background-color: var(--card-soft);
   border-radius: clamp(14px, calc(25 * var(--u)), 25px);
-  margin-bottom: clamp(24px, calc(40 * var(--u)), 40px);
+  margin-bottom: clamp(40px, calc(56 * var(--u)), 56px);
 }
 
 .project-media img {
@@ -697,7 +703,7 @@ html:not(.js) .carousel-stage {
   display: flex;
   flex-direction: column;
   background-color: var(--card);
-  border-radius: clamp(24px, calc(75 * var(--u)), 75px);
+  border-radius: clamp(24px, calc(48 * var(--u)), 48px);
   box-shadow: 0 15px 20px rgba(0, 0, 0, 0.25);
   overflow: hidden;
   text-decoration: none;
@@ -714,7 +720,7 @@ html:not(.js) .carousel-stage {
   width: 100%;
   aspect-ratio: 715 / 438;
   background-color: var(--cert-area);
-  padding: clamp(12px, calc(20 * var(--u)), 20px);
+  padding: clamp(52px, calc(76 * var(--u)), 76px) clamp(16px, calc(24 * var(--u)), 24px) clamp(16px, calc(24 * var(--u)), 24px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -780,20 +786,31 @@ html:not(.js) .carousel-stage {
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
   }
 
   .site-nav {
     width: 100%;
-    gap: 6px;
+    gap: 4px;
   }
 
   .site-nav a {
-    padding: 8px 12px;
-    font-size: 16px;
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  .section-inner {
+    padding: 40px 20px;
   }
 
   .home-inner {
     grid-template-columns: 1fr;
+    padding: 24px 20px 48px;
+  }
+
+  .home-content {
+    padding-top: 0;
   }
 
   .home-lead {
