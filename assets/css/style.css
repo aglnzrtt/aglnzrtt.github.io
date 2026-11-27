@@ -63,7 +63,8 @@ button:disabled {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg);
+  background-color: rgba(255, 240, 230, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -205,12 +206,17 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .social-links a:hover {
   background-color: var(--card-soft);
   transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.social-links a:active {
+  transform: translateY(0) scale(0.96);
 }
 
 .btn-cv {
@@ -225,12 +231,17 @@ button:disabled {
   font-weight: 700;
   text-decoration: none;
   border-radius: clamp(10px, calc(15 * var(--u)), 15px);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-cv:hover {
   background-color: var(--card);
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.btn-cv:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* Lanyard */
@@ -268,6 +279,7 @@ button:disabled {
   height: clamp(310px, calc(604 * var(--u)), 604px);
   background-color: var(--lanyard-card);
   border-radius: clamp(18px, calc(30 * var(--u)), 30px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -336,7 +348,9 @@ button:disabled {
   html {
     scroll-behavior: auto;
   }
-  .lanyard .lanyard__swing {
+  .lanyard .lanyard__swing,
+  .photo-cycle img,
+  .project-card {
     animation: none !important;
   }
 }
@@ -373,16 +387,28 @@ button:disabled {
   border: 0;
   border-radius: clamp(16px, calc(25 * var(--u)), 25px);
   background-color: var(--card);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.photo-cycle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.16);
+}
+
+.photo-cycle:active {
+  transform: scale(0.99);
 }
 
 .photo-cycle img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: fadeIn 0.25s ease;
 }
 
 .photo-cycle img[hidden] {
@@ -428,8 +454,8 @@ html:not(.js) [data-next] {
 
 .about-content p {
   margin: 0 0 clamp(16px, calc(24 * var(--u)), 24px);
-  font-size: clamp(16px, calc(30 * var(--u)), 30px);
-  line-height: 1.35;
+  font-size: clamp(16px, calc(26 * var(--u)), 28px);
+  line-height: 1.55;
 }
 
 .about-content p:last-child {
@@ -508,11 +534,20 @@ html:not(.js) [data-next] {
   font-size: clamp(16px, calc(30 * var(--u)), 30px);
   font-weight: 700;
   line-height: 1.2;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.pill:hover {
+  background-color: rgba(255, 192, 192, 0.35);
+}
+
+.pill:active {
+  transform: scale(0.97);
 }
 
 .pill[aria-pressed="true"] {
   background-color: var(--card);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 /* Project */
@@ -569,16 +604,21 @@ html:not(.js) .carousel-stage {
   border-radius: 50%;
   border: 0;
   background-color: var(--card);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .carousel-btn:not(:disabled):hover {
-  transform: scale(1.05);
+  transform: scale(1.06);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+.carousel-btn:not(:disabled):active {
+  transform: scale(0.96);
 }
 
 .carousel-tri {
@@ -603,8 +643,25 @@ html:not(.js) .carousel-stage {
 .project-card {
   background-color: var(--card);
   border-radius: clamp(16px, calc(25 * var(--u)), 25px);
-  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
   padding: clamp(20px, calc(48 * var(--u)), 48px) clamp(20px, calc(64 * var(--u)), 64px);
+  animation: cardEnter 0.24s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .project-card[hidden],
@@ -660,17 +717,24 @@ html:not(.js) .carousel-stage {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 6px 20px;
+  padding: 8px 24px;
   border-radius: 12px;
   background-color: var(--card-soft);
   color: var(--text);
   font-size: clamp(16px, calc(24 * var(--u)), 24px);
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .project-link:hover {
   background-color: var(--white);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.project-link:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .empty-state {
@@ -704,15 +768,20 @@ html:not(.js) .carousel-stage {
   flex-direction: column;
   background-color: var(--card);
   border-radius: clamp(24px, calc(48 * var(--u)), 48px);
-  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
   overflow: hidden;
   text-decoration: none;
   color: var(--text);
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cert-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.cert-card:active {
+  transform: translateY(-1px);
 }
 
 .cert-media {
