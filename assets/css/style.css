@@ -408,7 +408,10 @@ button:disabled {
   margin-right: 8px;
 }
 
-html:not(.js) .photo-hint {
+html:not(.js) .photo-hint,
+html:not(.js) .filters,
+html:not(.js) [data-prev],
+html:not(.js) [data-next] {
   display: none;
 }
 
@@ -506,6 +509,261 @@ html:not(.js) .photo-hint {
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
+/* Project */
+.project-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.project-inner .section-title {
+  text-align: center;
+  margin-bottom: clamp(16px, calc(24 * var(--u)), 24px);
+}
+
+.project-intro {
+  margin: 0 0 clamp(24px, calc(40 * var(--u)), 40px);
+  max-width: calc(750 * var(--u));
+  text-align: center;
+  font-size: clamp(16px, calc(30 * var(--u)), 30px);
+  line-height: 1.35;
+}
+
+#projectFilters {
+  justify-content: center;
+  margin-bottom: clamp(28px, calc(48 * var(--u)), 48px);
+}
+
+.carousel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, calc(1042 * var(--u))) auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, calc(64 * var(--u)), 64px);
+}
+
+.carousel-stage {
+  width: 100%;
+}
+
+html:not(.js) .carousel {
+  grid-template-columns: minmax(0, calc(1042 * var(--u)));
+}
+
+html:not(.js) .carousel-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.carousel-btn {
+  width: clamp(48px, calc(100 * var(--u)), 100px);
+  height: clamp(48px, calc(100 * var(--u)), 100px);
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--card);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.carousel-btn:not(:disabled):hover {
+  transform: scale(1.05);
+}
+
+.carousel-tri {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  display: block;
+}
+
+.carousel-tri--prev {
+  border-width: clamp(10px, calc(22 * var(--u)), 22px) clamp(16px, calc(34 * var(--u)), 34px) clamp(10px, calc(22 * var(--u)), 22px) 0;
+  border-color: transparent var(--year) transparent transparent;
+  margin-right: 4px;
+}
+
+.carousel-tri--next {
+  border-width: clamp(10px, calc(22 * var(--u)), 22px) 0 clamp(10px, calc(22 * var(--u)), 22px) clamp(16px, calc(34 * var(--u)), 34px);
+  border-color: transparent transparent transparent var(--year);
+  margin-left: 4px;
+}
+
+.project-card {
+  background-color: var(--card);
+  border-radius: clamp(16px, calc(25 * var(--u)), 25px);
+  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.25);
+  padding: clamp(20px, calc(48 * var(--u)), 48px) clamp(20px, calc(64 * var(--u)), 64px);
+}
+
+.project-card[hidden],
+.cert-card[hidden],
+.empty-state[hidden] {
+  display: none;
+}
+
+.project-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 914 / 350;
+  background-color: var(--card-soft);
+  border-radius: clamp(14px, calc(25 * var(--u)), 25px);
+  margin-bottom: clamp(24px, calc(40 * var(--u)), 40px);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.chip {
+  position: absolute;
+  left: clamp(16px, calc(36 * var(--u)), 36px);
+  bottom: 0;
+  transform: translateY(50%);
+  padding: clamp(6px, calc(12 * var(--u)), 12px) clamp(16px, calc(28 * var(--u)), 28px);
+  background-color: #F0F0F0;
+  border: clamp(3px, calc(5 * var(--u)), 5px) solid var(--card);
+  border-radius: 999px;
+  font-size: clamp(14px, calc(26 * var(--u)), 26px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.project-body h3 {
+  margin: 0 0 8px;
+  font-size: clamp(20px, calc(32 * var(--u)), 32px);
+  font-weight: 700;
+}
+
+.project-body p {
+  margin: 0 0 16px;
+  font-size: clamp(16px, calc(28 * var(--u)), 28px);
+  line-height: 1.35;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 20px;
+  border-radius: 12px;
+  background-color: var(--card-soft);
+  color: var(--text);
+  font-size: clamp(16px, calc(24 * var(--u)), 24px);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  background-color: var(--white);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  font-weight: 600;
+}
+
+/* Certificate */
+.cert-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: clamp(28px, calc(48 * var(--u)), 48px);
+}
+
+.cert-header .section-title {
+  margin-bottom: 0;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, calc(48 * var(--u)), 48px);
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card);
+  border-radius: clamp(24px, calc(75 * var(--u)), 75px);
+  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.2s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+}
+
+.cert-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 715 / 438;
+  background-color: var(--cert-area);
+  padding: clamp(12px, calc(20 * var(--u)), 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.chip--cert {
+  top: clamp(16px, calc(28 * var(--u)), 28px);
+  left: clamp(16px, calc(32 * var(--u)), 32px);
+  bottom: auto;
+  transform: none;
+  background-color: var(--card);
+  border: 0;
+}
+
+.cert-body {
+  padding: clamp(18px, calc(28 * var(--u)), 28px) clamp(20px, calc(40 * var(--u)), 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cert-body h3 {
+  margin: 0;
+  font-size: clamp(17px, calc(26 * var(--u)), 26px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cert-meta {
+  margin: 0;
+  font-size: clamp(14px, calc(20 * var(--u)), 20px);
+  line-height: 1.35;
+}
+
+.cert-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: clamp(14px, calc(20 * var(--u)), 20px);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* Footer */
 .site-footer {
   text-align: center;
@@ -556,5 +814,35 @@ html:not(.js) .photo-hint {
       "photo"
       "content"
       "edu";
+  }
+
+  .project-intro {
+    max-width: none;
+  }
+
+  .carousel {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .carousel-stage {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .carousel-btn--prev {
+    order: 2;
+    justify-self: end;
+  }
+
+  .carousel-btn--next {
+    order: 3;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
   }
 }

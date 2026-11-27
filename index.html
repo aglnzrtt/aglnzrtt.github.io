@@ -101,14 +101,124 @@
     </section>
 
     <section id="project" class="section section--project">
-      <div class="section-inner">
+      <div class="section-inner project-inner">
         <h2 class="section-title">My Project</h2>
+        <p class="project-intro">If you’re looking for someone passionate about frontend development and always eager to grow, feel free to reach out. Let’s connect!</p>
+
+        <div id="projectFilters" class="filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="pill" data-filter="website" aria-pressed="false">Website</button>
+          <button type="button" class="pill" data-filter="data" aria-pressed="false">Data Analyst</button>
+        </div>
+
+        <div id="carousel" class="carousel">
+          <button type="button" class="carousel-btn carousel-btn--prev" data-prev aria-label="Previous project">
+            <span class="carousel-tri carousel-tri--prev" aria-hidden="true"></span>
+          </button>
+
+          <div class="carousel-stage">
+            <article class="project-card" data-category="data">
+              <div class="project-media">
+                <img src="assets/imgs/analis.jpg" alt="Sales data visualization spreadsheet preview" width="800" height="533">
+                <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+                <span class="chip">Data Analyst</span>
+              </div>
+              <div class="project-body">
+                <h3>Data Analyst</h3>
+                <p>Sales data visualization.</p>
+                <a href="https://docs.google.com/spreadsheets/d/1CD3MWo2LU0YWyOkvVEQcymEKH3QiJh04/edit?usp=drive_link&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="project-link">Open spreadsheet</a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="website">
+              <div class="project-media">
+                <img src="assets/imgs/web.jpg" alt="Web-Based Waste Sorting website preview" width="800" height="533">
+                <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+                <span class="chip">Website</span>
+              </div>
+              <div class="project-body">
+                <h3>Web-Based Waste Sorting</h3>
+                <p>Website regarding information on waste processing equipment.</p>
+                <a href="https://zaretna.github.io/" target="_blank" rel="noopener noreferrer" class="project-link">Visit website</a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="website">
+              <div class="project-media">
+                <img src="assets/imgs/web.jpg" alt="Web-Based Employee System preview" width="800" height="533">
+                <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+                <span class="chip">Website</span>
+              </div>
+              <div class="project-body">
+                <h3>Web-Based Employee System</h3>
+                <p>A web application developed to manage employee data, record daily attendance, and handle leave requests.</p>
+                <a href="https://si-kepegawaian.infinityfreeapp.com/pages/beranda.php" target="_blank" rel="noopener noreferrer" class="project-link">Visit website</a>
+              </div>
+            </article>
+
+            <p class="empty-state" data-empty hidden>No projects in this category yet.</p>
+          </div>
+
+          <button type="button" class="carousel-btn carousel-btn--next" data-next aria-label="Next project">
+            <span class="carousel-tri carousel-tri--next" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </section>
 
     <section id="certificate" class="section section--certificate">
       <div class="section-inner">
-        <h2 class="section-title">Certificate</h2>
+        <div class="cert-header">
+          <h2 class="section-title">Certificate</h2>
+          <div id="certFilters" class="filters" role="group" aria-label="Filter certificates by category">
+            <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-filter="training" aria-pressed="false">Pelatihan</button>
+            <button type="button" class="pill" data-filter="webinar" aria-pressed="false">Webinar</button>
+          </div>
+        </div>
+
+        <div id="certGrid" class="cert-grid">
+          <a class="cert-card" data-category="webinar" href="assets/certs/webinar-content-creator.jpg" target="_blank" rel="noopener noreferrer">
+            <div class="cert-media">
+              <img src="assets/imgs/certs/webinar-content-creator.webp" alt="Certificate: Kuliah Sambil Berkarya" width="1200" height="849">
+              <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+              <span class="chip chip--cert">Webinar</span>
+            </div>
+            <div class="cert-body">
+              <h3>Kuliah Sambil Berkarya: Cara Jadi Content Creator yang Produktif &amp; Menghasilkan</h3>
+              <p class="cert-meta">Universitas Saintek Muhammadiyah &middot; 26 April 2026</p>
+              <span class="cert-cta">View certificate</span>
+            </div>
+          </a>
+
+          <a class="cert-card" data-category="training" href="assets/certs/laporan-keuangan.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="cert-media">
+              <img src="assets/imgs/certs/laporan-keuangan.webp" alt="Certificate: Penyusunan Laporan Keuangan Perusahaan" width="1200" height="1067">
+              <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+              <span class="chip chip--cert">Pelatihan</span>
+            </div>
+            <div class="cert-body">
+              <h3>Penyusunan Laporan Keuangan Perusahaan</h3>
+              <p class="cert-meta">LPK GeTI Incubator &middot; 1 Juli 2024 &middot; Sangat Baik</p>
+              <span class="cert-cta">View certificate</span>
+            </div>
+          </a>
+
+          <a class="cert-card" data-category="training" href="assets/certs/asean-data-science.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="cert-media">
+              <img src="assets/imgs/certs/asean-data-science.webp" alt="Certificate: ASEAN Data Science Explorers 2024 Enablement Session" width="1200" height="849">
+              <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+              <span class="chip chip--cert">Pelatihan</span>
+            </div>
+            <div class="cert-body">
+              <h3>ASEAN Data Science Explorers 2024 Enablement Session</h3>
+              <p class="cert-meta">SAP &amp; ASEAN Foundation &middot; 2024</p>
+              <span class="cert-cta">View certificate</span>
+            </div>
+          </a>
+
+          <p class="empty-state" data-empty hidden>No certificates in this category yet.</p>
+        </div>
       </div>
     </section>
   </main>

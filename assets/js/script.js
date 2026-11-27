@@ -129,9 +129,124 @@ function initPhotoCycle(button) {
   render();
 }
 
+function initFilter(group, onChange) {
+  if (!group) return;
+  const buttons = Array.from(group.querySelectorAll('[data-filter]'));
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const category = btn.dataset.filter || 'all';
+      for (const b of buttons) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      }
+      onChange(category);
+    });
+  }
+}
+
+function initCarousel(root) {
+  if (!root) return { setCategory() {} };
+  const prevBtn = root.querySelector('[data-prev]');
+  const nextBtn = root.querySelector('[data-next]');
+  const emptyEl = root.querySelector('[data-empty]');
+
+  let currentCategory = 'all';
+  let index = 0;
+
+  function getMatching() {
+    const cards = Array.from(root.querySelectorAll('.project-card[data-category]'));
+    return {
+      all: cards,
+      matching: cards.filter(
+        (c) => currentCategory === 'all' || c.dataset.category === currentCategory
+      ),
+    };
+  }
+
+  function render() {
+    const { all, matching } = getMatching();
+    if (index >= matching.length) index = 0;
+
+    for (const card of all) {
+      card.hidden = true;
+    }
+
+    if (matching.length > 0) {
+      matching[index].hidden = false;
+    }
+
+    if (emptyEl) {
+      emptyEl.hidden = matching.length > 0;
+    }
+
+    const disableNav = matching.length <= 1;
+    if (prevBtn) prevBtn.disabled = disableNav;
+    if (nextBtn) nextBtn.disabled = disableNav;
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const { matching } = getMatching();
+      if (matching.length <= 1) return;
+      index = (index - 1 + matching.length) % matching.length;
+      render();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const { matching } = getMatching();
+      if (matching.length <= 1) return;
+      index = (index + 1) % matching.length;
+      render();
+    });
+  }
+
+  render();
+
+  return {
+    setCategory(category) {
+      currentCategory = category || 'all';
+      index = 0;
+      render();
+    },
+  };
+}
+
+function initCertificates(root) {
+  if (!root) return { setCategory() {} };
+  const emptyEl = root.querySelector('[data-empty]');
+
+  function render(category) {
+    const cards = Array.from(root.querySelectorAll('.cert-card[data-category]'));
+    let visibleCount = 0;
+    for (const card of cards) {
+      const match = category === 'all' || card.dataset.category === category;
+      card.hidden = !match;
+      if (match) visibleCount += 1;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visibleCount > 0;
+    }
+  }
+
+  render('all');
+
+  return {
+    setCategory(category) {
+      render(category || 'all');
+    },
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initLanyard();
   initImageFallback();
   initPhotoCycle(document.getElementById('photoCycle'));
+
+  const carousel = initCarousel(document.getElementById('carousel'));
+  initFilter(document.getElementById('projectFilters'), (cat) => carousel.setCategory(cat));
+
+  const certs = initCertificates(document.getElementById('certGrid'));
+  initFilter(document.getElementById('certFilters'), (cat) => certs.setCategory(cat));
 });
