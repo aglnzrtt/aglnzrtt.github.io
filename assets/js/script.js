@@ -100,6 +100,14 @@ function initSectionReveal() {
   const sections = Array.from(document.querySelectorAll('main .section'));
   if (!sections.length) return;
 
+  const revealVisible = () => {
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.95) {
+        section.classList.add('is-visible');
+      }
+    }
+  };
+
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const s of sections) s.classList.add('is-visible');
     return;
@@ -114,16 +122,16 @@ function initSectionReveal() {
         }
       }
     },
-    { threshold: 0.08 }
+    { threshold: 0.02 }
   );
 
   for (const section of sections) {
-    if (section.id === 'home') {
-      section.classList.add('is-visible');
-    } else {
-      observer.observe(section);
-    }
+    observer.observe(section);
   }
+
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  window.addEventListener('hashchange', revealVisible);
+  revealVisible();
 }
 
 function initImageFallback() {
