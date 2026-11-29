@@ -63,91 +63,308 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /*
- * Lanyard: kartu digantung di tali, sudutnya disimulasikan sebagai pegas teredam.
- * - Selama kursor mouse di atas kartu, ada gaya pendorong pelan sehingga kartu terus berayun.
- * - Gerakan kursor ke samping ikut mendorong kartu.
- * - Saat kursor pergi, gaya pendorong hilang dan ayunan mereda sendiri.
- * - Tap / klik / Enter memberi satu dorongan (dipakai di layar sentuh).
+ * Lanyard: simulasi Verlet sederhana.
+ * - Tali = rantai titik ringan dari jangkar di atas sampai tepi atas kartu.
+ * - Kartu = dua titik berat (atas & bawah) dengan jarak tetap, jadi bisa berputar.
+ * - Kartu bisa digenggam dan diseret; saat dilepas momentumnya tersisa sehingga berayun.
+ * - Selama kursor di atas kartu ada dorongan pelan supaya kartu terus bergoyang,
+ *   dan gerakan kursor ikut mendorong kartu.
  */
 function initLanyard(button) {
   const swing = button && button.querySelector('.lanyard__swing');
-  if (!swing) return;
+  const card = button && button.querySelector('.lanyard__card');
+  if (!swing || !card) return;
 
-  const STIFFNESS = 26; // makin besar makin cepat ayunan
-  const DAMPING_HOVER = 1.6; // redaman selama di-hover
-  const DAMPING_FREE = 2.6; // redaman setelah dilepas: berhenti dalam ~3 ayunan
-  const DRIVE_DEG = 5; // amplitudo dorongan saat hover
-  const DRIVE_PERIOD = 1.7; // detik per ayunan saat hover
-  const MAX_DEG = 14;
+  const SEGMENTS = 10;
+  const STEP = 1 / 120; // detik per langkah simulasi
+  const GRAVITY = 4200; // px/s^2
+  const DAMPING = 0.985; // sisa kecepatan kartu per langkah
+  const ROPE_DAMPING = 0.95; // tali lebih cepat tenang supaya tidak menggulung
+  const ITERATIONS = 14;
+  const ROPE_INV_MASS = 1;
+  const CARD_INV_MASS = 0.15;
+  const HOVER_DRIVE = 320; // px/s^2 dorongan selama hover
+  const BEND = 0.6; // kekakuan tekuk tali (0 = benang, 1 = batang)
 
-  let angle = 0;
-  let velocity = 0;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'lanyard__rope');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(NS, 'path');
+  svg.appendChild(path);
+  swing.insertBefore(svg, card);
+  button.classList.add('is-live');
+
+  let pts = []; // {x, y, px, py, w}
+  let segLen = 0;
+  let cardW = 0;
+  let cardH = 0;
+  let anchorX = 0;
+  let ropeLen = 0;
   let hovering = false;
-  let lastPointerX = null;
-  let lastTime = 0;
+  let grab = null; // {id, t, x, y, moved, startX, startY}
+  let suppressClick = false;
   let clock = 0;
+  let acc = 0;
+  let last = 0;
   let frame = 0;
 
-  function render() {
-    swing.style.transform = Math.abs(angle) < 0.01 ? '' : `rotate(${angle.toFixed(3)}deg)`;
+  const reduced = () => prefersReducedMotion();
+  const top = () => pts[SEGMENTS];
+  const bottom = () => pts[SEGMENTS + 1];
+
+  function build() {
+    cardW = card.offsetWidth;
+    cardH = card.offsetHeight;
+    ropeLen = button.offsetHeight - cardH;
+    anchorX = button.offsetWidth / 2;
+    segLen = ropeLen / SEGMENTS;
+    pts = [];
+    for (let i = 0; i <= SEGMENTS; i += 1) {
+      const y = i * segLen;
+      pts.push({ x: anchorX, y, px: anchorX, py: y, w: i === 0 ? 0 : ROPE_INV_MASS });
+    }
+    top().w = CARD_INV_MASS;
+    pts.push({ x: anchorX, y: ropeLen + cardH, px: anchorX, py: ropeLen + cardH, w: CARD_INV_MASS });
+    render();
   }
 
-  function step(now) {
-    const dt = Math.min((now - lastTime) / 1000, 1 / 30);
-    lastTime = now;
+  // Jaga jarak titik i dan i+2 agar tali tidak menekuk tajam seperti benang.
+  function solveBend(a, b, length) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy) || 0.0001;
+    if (dist >= length) return;
+    const total = a.w + b.w;
+    if (!total) return;
+    const diff = ((dist - length) / dist / total) * BEND;
+    a.x += dx * diff * a.w;
+    a.y += dy * diff * a.w;
+    b.x -= dx * diff * b.w;
+    b.y -= dy * diff * b.w;
+  }
+
+  function solveDistance(a, b, length) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy) || 0.0001;
+    const total = a.w + b.w;
+    if (!total) return;
+    const diff = (dist - length) / dist / total;
+    a.x += dx * diff * a.w;
+    a.y += dy * diff * a.w;
+    b.x -= dx * diff * b.w;
+    b.y -= dy * diff * b.w;
+  }
+
+  // Titik genggam G = T + t (B - T) dipaksa ke posisi kursor; T dan B dikoreksi
+  // sebanding dengan t sehingga kartu bisa berputar di sekitar titik genggam.
+  function solveGrab() {
+    const T = top();
+    const B = bottom();
+    const t = grab.t;
+    const gx = T.x + (B.x - T.x) * t;
+    const gy = T.y + (B.y - T.y) * t;
+    const s = (1 - t) * (1 - t) + t * t;
+    const dx = (grab.x - gx) / s;
+    const dy = (grab.y - gy) / s;
+    T.x += dx * (1 - t);
+    T.y += dy * (1 - t);
+    B.x += dx * t;
+    B.y += dy * t;
+  }
+
+  function simulate(dt) {
     clock += dt;
+    const omega = Math.sqrt(GRAVITY / (ropeLen + cardH * 0.6));
+    const drive = hovering && !grab && !reduced() ? HOVER_DRIVE * Math.sin(clock * omega) : 0;
+    for (let i = 1; i < pts.length; i += 1) {
+      const p = pts[i];
+      const damping = p.w === ROPE_INV_MASS ? ROPE_DAMPING : DAMPING;
+      const vx = (p.x - p.px) * damping;
+      const vy = (p.y - p.py) * damping;
+      p.px = p.x;
+      p.py = p.y;
+      p.x += vx + (i === SEGMENTS + 1 ? drive : 0) * dt * dt;
+      p.y += vy + GRAVITY * dt * dt;
+    }
+    for (let k = 0; k < ITERATIONS; k += 1) {
+      for (let i = 0; i < SEGMENTS; i += 1) solveDistance(pts[i], pts[i + 1], segLen);
+      for (let i = 0; i < SEGMENTS - 1; i += 1) solveBend(pts[i], pts[i + 2], segLen * 1.9);
+      solveDistance(top(), bottom(), cardH);
+      if (grab) solveGrab();
+    }
+    // Lintasan terakhir dari jangkar ke bawah: tali boleh kendur, tapi tidak boleh melar.
+    for (let i = 1; i <= SEGMENTS; i += 1) {
+      const a = pts[i - 1];
+      const p = pts[i];
+      const dist = Math.hypot(p.x - a.x, p.y - a.y);
+      if (dist > segLen) {
+        p.x = a.x + ((p.x - a.x) / dist) * segLen;
+        p.y = a.y + ((p.y - a.y) / dist) * segLen;
+      }
+    }
+    if (!grab) solveDistance({ ...top(), w: 0 }, bottom(), cardH);
+  }
 
-    const target = hovering ? DRIVE_DEG * Math.sin((clock * 2 * Math.PI) / DRIVE_PERIOD) : 0;
-    const accel = STIFFNESS * (target - angle) - (hovering ? DAMPING_HOVER : DAMPING_FREE) * velocity;
-    velocity += accel * dt;
-    angle = Math.max(-MAX_DEG, Math.min(MAX_DEG, angle + velocity * dt));
-    render();
+  function cardAngle() {
+    const T = top();
+    const B = bottom();
+    return Math.atan2(-(B.x - T.x), B.y - T.y);
+  }
 
-    const resting = !hovering && Math.abs(angle) < 0.05 && Math.abs(velocity) < 0.05;
-    if (resting) {
-      angle = 0;
-      velocity = 0;
-      render();
+  function render() {
+    const T = top();
+    const deg = (cardAngle() * 180) / Math.PI;
+    card.style.transform = `translate(${(T.x - cardW / 2).toFixed(2)}px, ${T.y.toFixed(2)}px) rotate(${deg.toFixed(3)}deg)`;
+    // tali halus: kurva kuadratik melalui titik tengah antar titik
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 1; i < SEGMENTS; i += 1) {
+      const mx = (pts[i].x + pts[i + 1].x) / 2;
+      const my = (pts[i].y + pts[i + 1].y) / 2;
+      d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+    }
+    d += ` L ${T.x.toFixed(1)} ${T.y.toFixed(1)}`;
+    path.setAttribute('d', d);
+  }
+
+  function energy() {
+    let e = 0;
+    for (let i = 1; i < pts.length; i += 1) {
+      e += Math.abs(pts[i].x - pts[i].px) + Math.abs(pts[i].y - pts[i].py);
+    }
+    return e;
+  }
+
+  function atRest() {
+    return !hovering && !grab && energy() < 0.02 && Math.abs(cardAngle()) < 0.002;
+  }
+
+  function tick(now) {
+    acc += Math.min((now - last) / 1000, 0.05);
+    last = now;
+    while (acc >= STEP) {
+      simulate(STEP);
+      acc -= STEP;
+    }
+    if (atRest()) {
+      build(); // kembali tepat ke posisi menggantung
       frame = 0;
       return;
     }
-    frame = requestAnimationFrame(step);
+    render();
+    frame = requestAnimationFrame(tick);
   }
 
   function wake() {
-    if (prefersReducedMotion() || frame) return;
-    lastTime = performance.now();
-    frame = requestAnimationFrame(step);
+    if (frame) return;
+    last = performance.now();
+    acc = 0;
+    frame = requestAnimationFrame(tick);
   }
 
-  function push(degPerSecond) {
-    if (prefersReducedMotion()) return;
-    velocity = Math.max(-60, Math.min(60, velocity + degPerSecond));
+  // dorong kartu ke samping (px per langkah)
+  function nudge(vx) {
+    if (reduced()) return;
+    for (const p of [top(), bottom()]) p.px -= vx;
     wake();
+  }
+
+  function localPoint(event) {
+    const rect = button.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top, rect };
+  }
+
+  // batasi target agar tali tidak melar dan kartu tetap di dalam layar
+  function clampTarget(x, y, t, rect) {
+    const reach = ropeLen + cardH * t;
+    const dx = x - anchorX;
+    const dy = y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > reach) {
+      x = anchorX + (dx / dist) * reach;
+      y = (dy / dist) * reach;
+    }
+    const minX = -rect.left + cardW / 2;
+    const maxX = document.documentElement.clientWidth - rect.left - cardW / 2;
+    return { x: Math.min(Math.max(x, minX), maxX), y };
   }
 
   button.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || reduced()) return;
     hovering = true;
-    lastPointerX = event.clientX;
     wake();
-  });
-
-  button.addEventListener('pointermove', (event) => {
-    if (!hovering) return;
-    if (lastPointerX !== null) push((event.clientX - lastPointerX) * 0.35);
-    lastPointerX = event.clientX;
   });
 
   button.addEventListener('pointerleave', (event) => {
     if (event.pointerType !== 'mouse') return;
     hovering = false;
-    lastPointerX = null;
   });
 
-  button.addEventListener('click', () => {
-    push(angle >= 0 ? 38 : -38);
+  button.addEventListener('pointermove', (event) => {
+    if (grab || !hovering) return;
+    nudge(event.movementX * 0.12);
   });
+
+  card.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    const { x, y } = localPoint(event);
+    const T = top();
+    const B = bottom();
+    const vx = B.x - T.x;
+    const vy = B.y - T.y;
+    const t = Math.min(0.95, Math.max(0.05, ((x - T.x) * vx + (y - T.y) * vy) / (vx * vx + vy * vy)));
+    grab = { id: event.pointerId, t, x, y, moved: false, startX: event.clientX, startY: event.clientY };
+    card.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+
+  card.addEventListener('pointermove', (event) => {
+    if (!grab || event.pointerId !== grab.id) return;
+    if (!grab.moved && Math.hypot(event.clientX - grab.startX, event.clientY - grab.startY) < 4) return;
+    if (!grab.moved) {
+      grab.moved = true;
+      button.classList.add('is-grabbing');
+    }
+    const { x, y, rect } = localPoint(event);
+    const target = clampTarget(x, y, grab.t, rect);
+    grab.x = target.x;
+    grab.y = target.y;
+    wake();
+  });
+
+  function release(event) {
+    if (!grab || event.pointerId !== grab.id) return;
+    if (grab.moved) suppressClick = true;
+    grab = null;
+    button.classList.remove('is-grabbing');
+    if (reduced()) {
+      build();
+      return;
+    }
+    wake();
+  }
+
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+
+  button.addEventListener('click', () => {
+    if (suppressClick) {
+      suppressClick = false;
+      return;
+    }
+    nudge(cardAngle() >= 0 ? -5 : 5);
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (!grab) build();
+    }, 120);
+  });
+
+  build();
 }
 
 function initImageFallback() {

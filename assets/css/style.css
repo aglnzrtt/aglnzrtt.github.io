@@ -14,6 +14,8 @@
   --timeline-dot: #FFB5F5;
   --white: #FFFFFF;
   --strap-h: clamp(120px, calc(367 * var(--u)), 367px);
+  --card-w: clamp(240px, calc(466 * var(--u)), 466px);
+  --strap-w: clamp(14px, calc(25 * var(--u)), 25px);
 }
 
 *,
@@ -279,7 +281,7 @@ button:disabled {
 
 .lanyard__strap {
   display: block;
-  width: clamp(14px, calc(25 * var(--u)), 25px);
+  width: var(--strap-w);
   height: var(--strap-h);
   background-color: var(--text);
 }
@@ -288,13 +290,73 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(240px, calc(466 * var(--u)), 466px);
+  width: var(--card-w);
   aspect-ratio: 466 / 604;
   padding: clamp(24px, calc(47 * var(--u)), 47px);
   background-color: var(--lanyard-card);
   border-radius: clamp(18px, calc(30 * var(--u)), 30px);
   /* elevasi: kartu menggantung di depan latar */
   box-shadow: 0 18px 32px rgba(0, 0, 0, 0.14);
+}
+
+/* Mode fisika (diaktifkan script.js): tali digambar sebagai SVG, kartu diposisikan
+   absolut oleh simulasi. Tanpa JS, markup di atas tetap tampil menggantung diam. */
+.lanyard.is-live {
+  width: var(--card-w);
+  height: calc(var(--strap-h) + var(--card-w) * 604 / 466);
+}
+
+.lanyard.is-live .lanyard__swing {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.lanyard.is-live .lanyard__strap {
+  display: none;
+}
+
+.lanyard__rope {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lanyard__rope path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: var(--strap-w);
+  stroke-linejoin: round;
+}
+
+.lanyard.is-live .lanyard__card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lanyard.is-grabbing .lanyard__card {
+  cursor: grabbing;
+  box-shadow: 0 28px 48px rgba(0, 0, 0, 0.2);
+}
+
+.lanyard__frame img {
+  -webkit-user-drag: none;
+}
+
+.section--home {
+  /* kartu boleh diayun keluar kolom tanpa membuat scroll ke samping */
+  overflow-x: clip;
 }
 
 .lanyard__frame {
