@@ -225,6 +225,12 @@ function initLanyard(button) {
       d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
     }
     d += ` L ${T.x.toFixed(1)} ${T.y.toFixed(1)}`;
+    // ujung tali diteruskan sedikit ke dalam kartu (searah sumbu kartu) supaya
+    // sambungan tetap tertutup pengait walau kartu miring tajam
+    const B = bottom();
+    const len = Math.hypot(B.x - T.x, B.y - T.y) || 1;
+    const tuck = cardH * 0.06;
+    d += ` L ${(T.x + ((B.x - T.x) / len) * tuck).toFixed(1)} ${(T.y + ((B.y - T.y) / len) * tuck).toFixed(1)}`;
     path.setAttribute('d', d);
   }
 
