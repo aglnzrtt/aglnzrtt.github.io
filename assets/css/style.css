@@ -195,6 +195,10 @@ button:disabled {
     background-clip: text;
     color: transparent;
     animation: nameFlow 8s linear infinite;
+    /* gradasi hanya tergambar di dalam kotak elemen; beri ruang untuk ekor huruf g,
+       lalu kurangi margin agar jarak ke paragraf tetap sama */
+    padding-bottom: 0.15em;
+    margin-bottom: calc(clamp(16px, calc(28 * var(--u)), 28px) - 0.15em);
   }
 }
 
