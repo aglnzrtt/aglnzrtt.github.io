@@ -13,8 +13,9 @@
   --timeline-line: #8FDCFF;
   --timeline-dot: #FFB5F5;
   --white: #FFFFFF;
-  --strap-h: clamp(120px, calc(367 * var(--u)), 367px);
-  --card-w: clamp(240px, calc(466 * var(--u)), 466px);
+  /* tali dan kartu lebih pendek dari Figma (367 / 466) supaya hero muat di layar laptop */
+  --strap-h: clamp(90px, calc(190 * var(--u)), 190px);
+  --card-w: clamp(240px, calc(410 * var(--u)), 410px);
   --strap-w: clamp(14px, calc(25 * var(--u)), 25px);
 }
 
@@ -160,11 +161,12 @@ button:disabled {
   padding: 0 clamp(20px, calc(120 * var(--u)), 120px) clamp(64px, calc(110 * var(--u)), 110px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
+  align-items: center;
   gap: clamp(32px, calc(80 * var(--u)), 80px);
 }
 
 .home-content {
+  /* setinggi tali, sehingga teks rata tengah terhadap kartu, bukan terhadap tali + kartu */
   padding-top: var(--strap-h);
 }
 
@@ -254,7 +256,7 @@ button:disabled {
   display: flex;
   justify-content: center;
   /* tali dimulai dari tepi atas section, tepat di bawah header */
-  margin-top: calc(-1 * clamp(0px, calc(24 * var(--u)), 24px));
+  align-self: start;
 }
 
 .lanyard {
