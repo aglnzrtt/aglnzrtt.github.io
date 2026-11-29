@@ -1,4 +1,6 @@
 :root {
+  /* tetap terang walau HP/tablet memakai dark mode (termasuk auto-dark Chrome Android) */
+  color-scheme: only light;
   --u: calc(min(100vw, 1920px) / 1920);
   --bg: #FFF0E6;
   --text: #000000;
@@ -354,19 +356,6 @@ button:disabled {
   stroke-linecap: round;
 }
 
-/* pengait di tepi atas kartu: ikut berputar dengan kartu dan menutup sambungan tali */
-.lanyard__card::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: calc(var(--strap-w) * 2.2);
-  height: calc(var(--strap-w) * 1.6);
-  transform: translate(-50%, -55%);
-  background-color: var(--text);
-  border-radius: calc(var(--strap-w) * 0.5);
-  z-index: 1;
-}
 
 .lanyard.is-live .lanyard__card {
   position: absolute;
@@ -885,6 +874,11 @@ html:not(.js) .carousel-stage {
 
 .cert-header .section-title {
   margin-bottom: 0;
+}
+
+.cert-header .filters {
+  align-self: flex-end;
+  justify-content: flex-end;
 }
 
 .cert-grid {

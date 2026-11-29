@@ -225,8 +225,8 @@ function initLanyard(button) {
       d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
     }
     d += ` L ${T.x.toFixed(1)} ${T.y.toFixed(1)}`;
-    // ujung tali diteruskan sedikit ke dalam kartu (searah sumbu kartu) supaya
-    // sambungan tetap tertutup pengait walau kartu miring tajam
+    // ujung tali diteruskan ke balik kartu (searah sumbu kartu) supaya tali
+    // tetap terlihat menyambung ke tepi kartu walau kartu miring tajam
     const B = bottom();
     const len = Math.hypot(B.x - T.x, B.y - T.y) || 1;
     const tuck = cardH * 0.06;
