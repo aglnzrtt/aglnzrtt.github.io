@@ -121,7 +121,6 @@ button:disabled {
 
 .site-nav a[aria-current="true"] {
   background-color: var(--card);
-  border-color: var(--text);
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
 }
 
