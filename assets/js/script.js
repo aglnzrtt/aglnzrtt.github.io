@@ -59,79 +59,95 @@ function initNav() {
   updateFromScroll();
 }
 
-function initLanyard() {
-  const lanyard = document.getElementById('lanyard');
-  const swingEl = lanyard ? lanyard.querySelector('.lanyard__swing') : null;
-  if (!lanyard || !swingEl) return;
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const reducedMotion = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/*
+ * Lanyard: kartu digantung di tali, sudutnya disimulasikan sebagai pegas teredam.
+ * - Selama kursor mouse di atas kartu, ada gaya pendorong pelan sehingga kartu terus berayun.
+ * - Gerakan kursor ke samping ikut mendorong kartu.
+ * - Saat kursor pergi, gaya pendorong hilang dan ayunan mereda sendiri.
+ * - Tap / klik / Enter memberi satu dorongan (dipakai di layar sentuh).
+ */
+function initLanyard(button) {
+  const swing = button && button.querySelector('.lanyard__swing');
+  if (!swing) return;
 
-  lanyard.addEventListener('mousemove', (event) => {
-    if (reducedMotion()) return;
-    const rect = lanyard.getBoundingClientRect();
-    const normX = ((event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2));
-    const clamped = Math.max(-1, Math.min(1, normX));
-    // Cursor from left (-1) pushes card right (+6deg)
-    lanyard.style.setProperty('--tilt', `${(-clamped * 6).toFixed(2)}deg`);
-  });
+  const STIFFNESS = 26; // makin besar makin cepat ayunan
+  const DAMPING_HOVER = 1.6; // redaman selama di-hover
+  const DAMPING_FREE = 2.6; // redaman setelah dilepas: berhenti dalam ~3 ayunan
+  const DRIVE_DEG = 5; // amplitudo dorongan saat hover
+  const DRIVE_PERIOD = 1.7; // detik per ayunan saat hover
+  const MAX_DEG = 14;
 
-  lanyard.addEventListener('mouseleave', () => {
-    lanyard.style.setProperty('--tilt', '0deg');
-  });
+  let angle = 0;
+  let velocity = 0;
+  let hovering = false;
+  let lastPointerX = null;
+  let lastTime = 0;
+  let clock = 0;
+  let frame = 0;
 
-  lanyard.addEventListener('click', () => {
-    const flipped = lanyard.classList.toggle('is-flipped');
-    lanyard.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-    if (reducedMotion()) return;
-    lanyard.classList.remove('is-swinging');
-    void lanyard.offsetWidth;
-    lanyard.classList.add('is-swinging');
-  });
-
-  swingEl.addEventListener('animationend', (event) => {
-    if (event.animationName === 'swing') {
-      lanyard.classList.remove('is-swinging');
-    }
-  });
-}
-
-function initSectionReveal() {
-  const sections = Array.from(document.querySelectorAll('main .section'));
-  if (!sections.length) return;
-
-  const revealVisible = () => {
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top < window.innerHeight * 0.95) {
-        section.classList.add('is-visible');
-      }
-    }
-  };
-
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const s of sections) s.classList.add('is-visible');
-    return;
+  function render() {
+    swing.style.transform = Math.abs(angle) < 0.01 ? '' : `rotate(${angle.toFixed(3)}deg)`;
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.02 }
-  );
+  function step(now) {
+    const dt = Math.min((now - lastTime) / 1000, 1 / 30);
+    lastTime = now;
+    clock += dt;
 
-  for (const section of sections) {
-    observer.observe(section);
+    const target = hovering ? DRIVE_DEG * Math.sin((clock * 2 * Math.PI) / DRIVE_PERIOD) : 0;
+    const accel = STIFFNESS * (target - angle) - (hovering ? DAMPING_HOVER : DAMPING_FREE) * velocity;
+    velocity += accel * dt;
+    angle = Math.max(-MAX_DEG, Math.min(MAX_DEG, angle + velocity * dt));
+    render();
+
+    const resting = !hovering && Math.abs(angle) < 0.05 && Math.abs(velocity) < 0.05;
+    if (resting) {
+      angle = 0;
+      velocity = 0;
+      render();
+      frame = 0;
+      return;
+    }
+    frame = requestAnimationFrame(step);
   }
 
-  window.addEventListener('scroll', revealVisible, { passive: true });
-  window.addEventListener('hashchange', revealVisible);
-  revealVisible();
+  function wake() {
+    if (prefersReducedMotion() || frame) return;
+    lastTime = performance.now();
+    frame = requestAnimationFrame(step);
+  }
+
+  function push(degPerSecond) {
+    if (prefersReducedMotion()) return;
+    velocity = Math.max(-60, Math.min(60, velocity + degPerSecond));
+    wake();
+  }
+
+  button.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = true;
+    lastPointerX = event.clientX;
+    wake();
+  });
+
+  button.addEventListener('pointermove', (event) => {
+    if (!hovering) return;
+    if (lastPointerX !== null) push((event.clientX - lastPointerX) * 0.35);
+    lastPointerX = event.clientX;
+  });
+
+  button.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = false;
+    lastPointerX = null;
+  });
+
+  button.addEventListener('click', () => {
+    push(angle >= 0 ? 38 : -38);
+  });
 }
 
 function initImageFallback() {
@@ -155,34 +171,137 @@ function initImageFallback() {
   }
 }
 
-function initPhotoCycle(button) {
-  if (!button) return;
-  const imgs = Array.from(button.querySelectorAll('img'));
+/*
+ * Tumpukan foto About. Kartu depan (data-pos="0") bisa:
+ * - diseret ke kiri/kanan; lewat ambang, kartu terlempar lalu pindah ke belakang tumpukan
+ * - diklik / Enter / Space / panah untuk ganti foto tanpa menyeret
+ */
+function initPhotoStack(stack) {
+  if (!stack) return;
+  const cards = Array.from(stack.querySelectorAll('.photo-card'));
   const counter = document.getElementById('photoCount');
-  if (!imgs.length) return;
+  if (!cards.length) return;
 
-  let index = imgs.findIndex((img) => !img.hidden);
-  if (index < 0) index = 0;
+  const total = cards.length;
+  let order = cards.slice(); // order[0] = kartu depan
+  let shown = 0; // indeks foto asli yang sedang di depan, untuk penghitung
+  let drag = null;
+  let suppressClick = false;
+  const flyTimers = new Map();
 
-  function render() {
-    imgs.forEach((img, i) => {
-      img.hidden = i !== index;
-    });
-    const activeImg = imgs[index];
-    const isBroken = activeImg.complete && activeImg.naturalWidth === 0;
-    activeImg.classList.toggle('is-broken', isBroken);
-    button.classList.toggle('has-broken-image', isBroken);
-    if (counter) {
-      counter.textContent = `${index + 1} / ${imgs.length}`;
-    }
+  function settle(card) {
+    window.clearTimeout(flyTimers.get(card));
+    flyTimers.delete(card);
+    card.style.zIndex = '';
+    card.style.transform = '';
   }
 
-  button.addEventListener('click', () => {
-    index = (index + 1) % imgs.length;
-    render();
+  function layout() {
+    order.forEach((card, pos) => {
+      card.dataset.pos = String(pos);
+      card.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+    });
+    if (counter) counter.textContent = `${shown + 1} / ${total}`;
+  }
+
+  function advance(direction) {
+    const front = order[0];
+    const flyX = direction < 0 ? -130 : 130;
+
+    order = order.slice(1).concat(front);
+    shown = (shown + 1) % total;
+    // kartu yang baru maju ke depan mungkin masih dalam lemparan sebelumnya
+    settle(order[0]);
+    layout();
+
+    if (prefersReducedMotion()) {
+      front.style.transform = '';
+      return;
+    }
+    // Lempar kartu lama keluar dulu, baru biarkan CSS menaruhnya di belakang.
+    // posisi awal lemparan = posisi terakhir saat diseret (atau posisi depan)
+    front.style.transition = 'none';
+    if (!front.style.transform) front.style.transform = 'translateX(0) rotate(0deg)';
+    front.style.zIndex = '4';
+    void front.offsetWidth;
+    front.style.transition = '';
+    front.style.transform = `translateX(${flyX}%) rotate(${direction < 0 ? -14 : 14}deg)`;
+    window.clearTimeout(flyTimers.get(front));
+    flyTimers.set(front, window.setTimeout(() => settle(front), 260));
+  }
+
+  stack.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    const card = order[0];
+    drag = { card, id: event.pointerId, startX: event.clientX, startY: event.clientY, dx: 0, lastX: event.clientX, lastT: event.timeStamp, vx: 0, moved: false };
   });
 
-  render();
+  stack.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      // gerakan dominan vertikal di layar sentuh = scroll halaman, bukan seret
+      if (event.pointerType !== 'mouse' && Math.abs(dy) > Math.abs(dx)) {
+        drag = null;
+        return;
+      }
+      drag.moved = true;
+      drag.card.classList.add('is-dragging');
+      stack.setPointerCapture(drag.id);
+    }
+    const dt = Math.max(event.timeStamp - drag.lastT, 1);
+    drag.vx = (event.clientX - drag.lastX) / dt;
+    drag.lastX = event.clientX;
+    drag.lastT = event.timeStamp;
+    drag.dx = dx;
+    drag.card.style.transform = `translate(${dx}px, ${dy * 0.15}px) rotate(${dx * 0.06}deg)`;
+  });
+
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const current = drag;
+    current.card.classList.remove('is-dragging');
+    if (current.moved) {
+      suppressClick = true;
+      const width = stack.getBoundingClientRect().width;
+      const farEnough = Math.abs(current.dx) > width * 0.22;
+      const flicked = Math.abs(current.vx) > 0.6 && Math.abs(current.dx) > 30;
+      if (farEnough || flicked) {
+        advance(current.dx < 0 ? -1 : 1);
+      } else {
+        current.card.style.transform = '';
+      }
+    }
+    drag = null;
+  }
+
+  stack.addEventListener('pointerup', endDrag);
+  stack.addEventListener('pointercancel', (event) => {
+    if (drag && event.pointerId === drag.id) {
+      drag.card.classList.remove('is-dragging');
+      drag.card.style.transform = '';
+      drag = null;
+    }
+  });
+
+  stack.addEventListener('click', () => {
+    if (suppressClick) {
+      suppressClick = false;
+      return;
+    }
+    advance(1);
+  });
+
+  stack.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      advance(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+
+  layout();
 }
 
 function initFilter(group, onChange) {
@@ -301,10 +420,9 @@ function initCertificates(root) {
 
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
-  initLanyard();
-  initSectionReveal();
+  initLanyard(document.getElementById('lanyard'));
   initImageFallback();
-  initPhotoCycle(document.getElementById('photoCycle'));
+  initPhotoStack(document.getElementById('photoCycle'));
 
   const carousel = initCarousel(document.getElementById('carousel'));
   initFilter(document.getElementById('projectFilters'), (cat) => carousel.setCategory(cat));

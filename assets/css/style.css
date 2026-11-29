@@ -13,6 +13,7 @@
   --timeline-line: #8FDCFF;
   --timeline-dot: #FFB5F5;
   --white: #FFFFFF;
+  --strap-h: clamp(120px, calc(367 * var(--u)), 367px);
 }
 
 *,
@@ -125,17 +126,6 @@ button:disabled {
   scroll-margin-top: 88px;
 }
 
-html.js .section {
-  opacity: 0.01;
-  transform: translateY(24px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html.js .section.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .section-inner {
   max-width: 1920px;
   margin: 0 auto;
@@ -173,7 +163,7 @@ html.js .section.is-visible {
 }
 
 .home-content {
-  padding-top: clamp(32px, calc(120 * var(--u)), 120px);
+  padding-top: var(--strap-h);
 }
 
 .home-greeting {
@@ -255,10 +245,14 @@ html.js .section.is-visible {
   transform: translateY(0) scale(0.98);
 }
 
-/* Lanyard */
+/* Lanyard
+   Satu-satunya gerak di Home: kartu menggantung yang berayun saat di-hover.
+   Sudutnya dihitung di script.js (pegas teredam), CSS hanya menyediakan bentuk. */
 .home-visual {
   display: flex;
   justify-content: center;
+  /* tali dimulai dari tepi atas section, tepat di bawah header */
+  margin-top: calc(-1 * clamp(0px, calc(24 * var(--u)), 24px));
 }
 
 .lanyard {
@@ -266,67 +260,41 @@ html.js .section.is-visible {
   background: none;
   border: 0;
   padding: 0;
-  margin-top: 0;
   display: inline-flex;
   justify-content: center;
+  border-radius: clamp(18px, calc(30 * var(--u)), 30px);
 }
 
-.lanyard__tilt {
-  display: inline-flex;
-  transform: rotate(var(--tilt, 0deg));
-  transform-origin: top center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+.lanyard:focus-visible {
+  outline-offset: 8px;
 }
 
 .lanyard__swing {
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform-origin: top center;
+  transform-origin: 50% 0;
+  will-change: transform;
 }
 
 .lanyard__strap {
-  width: clamp(14px, calc(25 * var(--u)), 25px);
-  height: clamp(120px, calc(367 * var(--u)), 367px);
-  background-color: var(--text);
   display: block;
+  width: clamp(14px, calc(25 * var(--u)), 25px);
+  height: var(--strap-h);
+  background-color: var(--text);
 }
 
 .lanyard__card {
-  width: clamp(240px, calc(466 * var(--u)), 466px);
-  height: clamp(310px, calc(604 * var(--u)), 604px);
-  perspective: 1200px;
-  display: block;
-}
-
-.lanyard__flipper {
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.lanyard.is-flipped .lanyard__flipper {
-  transform: rotateY(180deg);
-}
-
-.lanyard__face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  background-color: var(--lanyard-card);
-  border-radius: clamp(18px, calc(30 * var(--u)), 30px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(20px, calc(47 * var(--u)), 47px);
-}
-
-.lanyard__face--back {
-  transform: rotateY(180deg);
+  width: clamp(240px, calc(466 * var(--u)), 466px);
+  aspect-ratio: 466 / 604;
+  padding: clamp(24px, calc(47 * var(--u)), 47px);
+  background-color: var(--lanyard-card);
+  border-radius: clamp(18px, calc(30 * var(--u)), 30px);
+  /* elevasi: kartu menggantung di depan latar */
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.14);
 }
 
 .lanyard__frame {
@@ -365,46 +333,15 @@ html.js .section.is-visible {
   display: block;
 }
 
-@keyframes swing {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(4deg);
-  }
-  75% {
-    transform: rotate(-4deg);
-  }
-}
-
-@media (hover: hover) {
-  .lanyard:hover .lanyard__swing {
-    animation: swing 1.6s ease-in-out infinite;
-  }
-}
-
-.lanyard.is-swinging .lanyard__swing {
-  animation: swing 1.5s ease-in-out 2;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  html.js .section {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .lanyard .lanyard__swing,
-  .photo-cycle img,
   .project-card {
     animation: none !important;
   }
-  .lanyard__tilt,
-  .lanyard__flipper {
+  .photo-card {
     transition: none !important;
-    transform: none !important;
   }
 }
 
@@ -432,56 +369,74 @@ html.js .section.is-visible {
   grid-area: edu;
 }
 
-.photo-cycle {
+/* Tumpukan foto: kartu depan bisa diseret atau diklik, dua kartu di belakang
+   mengintip miring supaya terlihat masih ada foto lain. */
+.photo-stack {
   position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 750 / 500;
   padding: 0;
   border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
   border-radius: clamp(16px, calc(25 * var(--u)), 25px);
-  background-color: var(--card);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
+}
+
+.photo-card {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  background-color: var(--card);
+  border: clamp(6px, calc(10 * var(--u)), 10px) solid var(--card);
+  border-radius: clamp(16px, calc(25 * var(--u)), 25px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  transform-origin: 50% 90%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
-.photo-cycle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.16);
+.photo-card[data-pos="0"] {
+  z-index: 3;
+  cursor: grab;
 }
 
-.photo-cycle:active {
-  transform: scale(0.99);
+.photo-card[data-pos="1"] {
+  z-index: 2;
+  transform: translate(3%, -2%) rotate(3.5deg) scale(0.97);
 }
 
-.photo-cycle img {
+.photo-card[data-pos="2"] {
+  z-index: 1;
+  transform: translate(-3%, -3%) rotate(-4deg) scale(0.94);
+}
+
+.photo-card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.2);
+}
+
+.photo-stack:hover .photo-card[data-pos="0"]:not(.is-dragging) {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.photo-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: fadeIn 0.25s ease;
-}
-
-.photo-cycle img[hidden] {
-  display: none;
-}
-
-.photo-cycle img[data-pos="center"] {
-  object-position: 50% 50%;
-}
-
-.photo-cycle img[data-pos="mid"] {
-  object-position: 50% 35%;
-}
-
-.photo-cycle img[data-pos="high"] {
-  object-position: 50% 30%;
+  border-radius: clamp(10px, calc(16 * var(--u)), 16px);
+  pointer-events: none;
 }
 
 .photo-hint {
-  margin: 12px 0 0;
+  margin: clamp(16px, calc(28 * var(--u)), 28px) 0 0;
   font-size: clamp(14px, calc(20 * var(--u)), 20px);
   color: var(--text);
 }
@@ -492,6 +447,7 @@ html.js .section.is-visible {
 }
 
 html:not(.js) .photo-hint,
+html:not(.js) .photo-card:not([data-pos="0"]),
 html:not(.js) .filters,
 html:not(.js) [data-prev],
 html:not(.js) [data-next] {
@@ -639,8 +595,10 @@ html:not(.js) [data-next] {
 
 .carousel-stage {
   width: 100%;
-  overflow: hidden;
-  padding: 8px 4px 24px;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 8px 0 40px;
+  margin-bottom: -16px;
 }
 
 html:not(.js) .carousel {
@@ -831,19 +789,27 @@ html:not(.js) .carousel-stage {
 }
 
 .cert-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, calc(36 * var(--u)), 36px);
-  max-width: min(100%, 1040px);
-  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(24px, calc(64 * var(--u)), 64px);
+}
+
+.cert-grid > .cert-card {
+  flex: 0 1 clamp(280px, calc(715 * var(--u)), 715px);
+}
+
+.cert-grid > .empty-state {
+  flex-basis: 100%;
 }
 
 .cert-card {
   display: flex;
   flex-direction: column;
   background-color: var(--card);
-  border-radius: clamp(20px, calc(36 * var(--u)), 36px);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
+  border-radius: clamp(28px, calc(75 * var(--u)), 75px);
+  /* elevasi Figma: 0 15 20 rgba(0,0,0,.25), dilunakkan */
+  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.16);
   overflow: hidden;
   text-decoration: none;
   color: var(--text);
@@ -852,7 +818,11 @@ html:not(.js) .carousel-stage {
 
 .cert-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 20px 28px rgba(0, 0, 0, 0.2);
+}
+
+.cert-card:hover .cert-cta {
+  text-decoration-thickness: 3px;
 }
 
 .cert-card:active {
@@ -862,23 +832,34 @@ html:not(.js) .carousel-stage {
 .cert-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 715 / 438;
+  aspect-ratio: 715 / 439;
   background-color: var(--cert-area);
-  padding: clamp(52px, calc(76 * var(--u)), 76px) clamp(16px, calc(24 * var(--u)), 24px) clamp(16px, calc(24 * var(--u)), 24px);
-  display: flex;
+}
+
+.cert-media img {
+  position: absolute;
+  inset: clamp(56px, calc(84 * var(--u)), 84px) clamp(20px, calc(40 * var(--u)), 40px) clamp(16px, calc(28 * var(--u)), 28px);
+  width: calc(100% - 2 * clamp(20px, calc(40 * var(--u)), 40px));
+  height: calc(100% - clamp(56px, calc(84 * var(--u)), 84px) - clamp(16px, calc(28 * var(--u)), 28px));
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+}
+
+.cert-media .broken-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
   align-items: center;
   justify-content: center;
 }
 
-.cert-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.cert-media.has-broken-image .broken-fallback {
+  display: flex;
 }
 
 .chip--cert {
   top: clamp(16px, calc(28 * var(--u)), 28px);
-  left: clamp(16px, calc(32 * var(--u)), 32px);
+  left: clamp(24px, calc(50 * var(--u)), 50px);
   bottom: auto;
   transform: none;
   background-color: var(--card);
@@ -886,7 +867,7 @@ html:not(.js) .carousel-stage {
 }
 
 .cert-body {
-  padding: clamp(18px, calc(28 * var(--u)), 28px) clamp(20px, calc(40 * var(--u)), 40px);
+  padding: clamp(18px, calc(32 * var(--u)), 32px) clamp(24px, calc(50 * var(--u)), 50px) clamp(24px, calc(44 * var(--u)), 44px);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -961,12 +942,19 @@ html:not(.js) .carousel-stage {
     max-width: none;
   }
 
-  .lanyard {
-    margin-top: 0;
+  /* di layar sempit kartu naik ke atas supaya talinya tetap turun dari header */
+  .home-visual {
+    order: -1;
+    margin-top: -24px;
   }
 
-  .lanyard__strap {
-    height: 80px;
+  :root {
+    --strap-h: 72px;
+  }
+
+  .photo-stack {
+    max-width: 560px;
+    margin: 8px auto 0;
   }
 
   .about-grid {
@@ -1003,7 +991,7 @@ html:not(.js) .carousel-stage {
 }
 
 @media (max-width: 767px) {
-  .cert-grid {
-    grid-template-columns: 1fr;
+  .cert-grid > .cert-card {
+    flex-basis: 100%;
   }
 }
