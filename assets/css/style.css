@@ -126,6 +126,11 @@ button:disabled {
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
 }
 
+/* tombol burger: hanya dipakai di layar sempit (lihat Responsive) */
+.nav-toggle {
+  display: none;
+}
+
 /* Sections */
 .section {
   scroll-margin-top: 88px;
@@ -200,6 +205,35 @@ button:disabled {
     padding-bottom: 0.15em;
     margin-bottom: calc(clamp(16px, calc(28 * var(--u)), 28px) - 0.15em);
   }
+}
+
+/* efek ketik (initTypedName) */
+.type-rest {
+  visibility: hidden;
+}
+
+/* lebar nol supaya kursor tidak menggeser huruf */
+.type-caret {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0.9em;
+  vertical-align: -0.08em;
+}
+
+.type-caret::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  top: 0;
+  bottom: 0;
+  width: 0.07em;
+  background-color: #B49BFF;
+  animation: caretBlink 0.8s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  50% { opacity: 0; }
 }
 
 @keyframes nameFlow {
@@ -435,6 +469,12 @@ button:disabled {
   }
   .home-name {
     animation: none !important;
+  }
+  .site-nav,
+  .nav-toggle__bars,
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    transition: none !important;
   }
 }
 
@@ -994,6 +1034,51 @@ html:not(.js) .carousel-stage {
   text-decoration: underline;
 }
 
+/* Animasi masuk (kelasnya diatur initSectionAnimations).
+   Memakai properti translate, bukan transform, supaya tidak menimpa efek hover. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .anim-ready [data-anim]:not(.is-in) {
+    opacity: 0;
+  }
+
+  .anim-ready [data-anim].is-in {
+    animation: enterUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--anim-i, 0) * 90ms);
+  }
+
+  .anim-ready [data-anim="left"].is-in {
+    animation-name: enterLeft;
+  }
+
+  /* lanyard turun dari balik header */
+  .anim-ready [data-anim="down"].is-in {
+    animation-name: enterDown;
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+@keyframes enterLeft {
+  from {
+    opacity: 0;
+    translate: -48px 0;
+  }
+}
+
+@keyframes enterDown {
+  from {
+    opacity: 0;
+    translate: 0 -120px;
+  }
+}
+
 /* Footer */
 .site-footer {
   text-align: center;
@@ -1008,8 +1093,7 @@ html:not(.js) .carousel-stage {
 /* Responsive */
 @media (max-width: 900px) {
   .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 12px 16px;
   }
@@ -1024,9 +1108,110 @@ html:not(.js) .carousel-stage {
     font-size: 15px;
   }
 
-  /* header dua baris di layar sempit, jadi jarak lompat menu lebih besar */
-  .section {
+  /* tanpa JavaScript menu tetap tampil sebagai baris kedua */
+  html:not(.js) .section {
     scroll-margin-top: 128px;
+  }
+
+  .section {
+    scroll-margin-top: 69px;
+  }
+
+  .js .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .js .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background-color: transparent;
+    color: var(--text);
+    transition: background-color 0.2s ease;
+  }
+
+  .js .nav-toggle:hover,
+  .js .nav-toggle[aria-expanded="true"] {
+    background-color: var(--card);
+  }
+
+  /* tiga garis yang berubah jadi tanda silang saat terbuka */
+  .nav-toggle__bars,
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition: transform 0.25s ease, background-color 0.2s ease;
+  }
+
+  .nav-toggle__bars {
+    position: relative;
+  }
+
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .nav-toggle__bars::before {
+    transform: translateY(-7px);
+  }
+
+  .nav-toggle__bars::after {
+    transform: translateY(7px);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars {
+    background-color: transparent;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before {
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
+    transform: rotate(-45deg);
+  }
+
+  /* menu melayang di bawah header, tidak mendorong isi halaman */
+  .js .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 16px 16px;
+    background-color: var(--bg);
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.12);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .js .is-menu-open .site-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .js .site-nav a {
+    min-height: 48px;
+    justify-content: flex-start;
+    padding: 8px 18px;
+    font-size: 17px;
   }
 
   .section-inner {

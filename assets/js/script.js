@@ -1,5 +1,43 @@
 document.documentElement.classList.add('js');
 
+/*
+ * Menu burger (tampil di layar sempit, diatur CSS). Tertutup saat link dipilih,
+ * Escape, tap di luar header, atau layar melebar.
+ */
+function initMenu() {
+  const header = document.querySelector('.site-header');
+  const button = header && header.querySelector('.nav-toggle');
+  const nav = header && header.querySelector('.site-nav');
+  if (!button || !nav) return;
+
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    header.classList.toggle('is-menu-open', open);
+  }
+
+  button.addEventListener('click', () => setOpen(!isOpen()));
+
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    button.focus();
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (isOpen() && !header.contains(event.target)) setOpen(false);
+  });
+
+  window.matchMedia('(max-width: 900px)').addEventListener('change', (event) => {
+    if (!event.matches) setOpen(false);
+  });
+}
+
 function initNav() {
   const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
   if (!navLinks.length) return;
@@ -373,6 +411,99 @@ function initLanyard(button) {
   build();
 }
 
+/*
+ * Animasi masuk per section: elemen ber-[data-anim] muncul berurutan saat terlihat,
+ * dan diputar ulang setelah section-nya sepenuhnya keluar layar.
+ * Isi hanya disembunyikan kalau script ini jalan (kelas .anim-ready), sehingga tanpa
+ * JavaScript, tanpa IntersectionObserver, atau saat reduced motion semua langsung tampil.
+ */
+function initSectionAnimations() {
+  if (!('IntersectionObserver' in window) || prefersReducedMotion()) return;
+  const items = Array.from(document.querySelectorAll('main [data-anim]'));
+  const sections = Array.from(document.querySelectorAll('main .section'));
+  const header = document.querySelector('.site-header');
+  if (!items.length) return;
+
+  // area di balik header tidak dihitung sebagai "terlihat"
+  const top = (header ? header.offsetHeight : 0) + 24;
+
+  function reveal(list) {
+    list
+      .filter((el) => !el.classList.contains('is-in'))
+      .forEach((el, i) => {
+        el.style.setProperty('--anim-i', Math.min(i, 6));
+        el.classList.add('is-in');
+      });
+  }
+
+  const enter = new IntersectionObserver(
+    (entries) => reveal(entries.filter((e) => e.isIntersecting).map((e) => e.target)),
+    { rootMargin: `-${top}px 0px -10% 0px` }
+  );
+
+  const leave = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) continue;
+        for (const el of entry.target.querySelectorAll('[data-anim]')) el.classList.remove('is-in');
+      }
+    },
+    { rootMargin: `-${top}px 0px 0px 0px` }
+  );
+
+  document.documentElement.classList.add('anim-ready');
+  // yang sudah ada di layar saat dibuka langsung diputar, termasuk yang mepet tepi bawah
+  reveal(
+    items.filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > top;
+    })
+  );
+  items.forEach((el) => enter.observe(el));
+  sections.forEach((section) => leave.observe(section));
+}
+
+/*
+ * Nama di Home diketik sekali saat halaman pertama dibuka.
+ * Seluruh teks tetap ada di layout (bagian yang belum diketik hanya disembunyikan),
+ * jadi tidak ada elemen yang bergeser. Setelah selesai markup dikembalikan semula.
+ */
+function initTypedName(el) {
+  if (!el || prefersReducedMotion()) return;
+  const text = el.textContent;
+  const START = 350; // ms, memberi waktu sapaan muncul dulu
+  const PER_CHAR = 110;
+  const CARET_LINGER = 1400;
+
+  const done = document.createElement('span');
+  const caret = document.createElement('span');
+  const rest = document.createElement('span');
+  caret.className = 'type-caret';
+  caret.setAttribute('aria-hidden', 'true');
+  rest.className = 'type-rest';
+  rest.textContent = text;
+
+  el.setAttribute('aria-label', text);
+  el.replaceChildren(done, caret, rest);
+
+  let count = 0;
+  function type() {
+    count += 1;
+    done.textContent = text.slice(0, count);
+    rest.textContent = text.slice(count);
+    if (count < text.length) {
+      window.setTimeout(type, PER_CHAR);
+      return;
+    }
+    window.setTimeout(() => {
+      el.textContent = text;
+      el.removeAttribute('aria-label');
+    }, CARET_LINGER);
+  }
+
+  window.setTimeout(type, START);
+}
+
 function initImageFallback() {
   const images = document.querySelectorAll('img');
   for (const img of images) {
@@ -643,6 +774,9 @@ function initCertificates(root) {
 
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
+  initMenu();
+  initSectionAnimations();
+  initTypedName(document.querySelector('.home-name'));
   initLanyard(document.getElementById('lanyard'));
   initImageFallback();
   initPhotoStack(document.getElementById('photoCycle'));

@@ -17,7 +17,10 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#home" class="brand">Portfolio AN.</a>
-      <nav class="site-nav" aria-label="Primary">
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="siteNav" class="site-nav" aria-label="Primary">
         <a href="#home" aria-current="true">Home</a>
         <a href="#about">About</a>
         <a href="#project">Project</a>
@@ -30,11 +33,11 @@
     <section id="home" class="section section--home">
       <div class="home-inner">
         <div class="home-content">
-          <p class="home-greeting">Hello, I am</p>
+          <p class="home-greeting" data-anim>Hello, I am</p>
           <h1 class="home-name">Angela Nazareta</h1>
-          <p class="home-lead">I'm an informatics engineering student who has a high level of curiosity and the ability to adapt quickly.</p>
+          <p class="home-lead" data-anim>I'm a fresh graduate in informatics engineering. I'm very curious and I adapt quickly.</p>
 
-          <div class="social-links">
+          <div class="social-links" data-anim>
             <a href="https://instagram.com/aglnzrt?igshid=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i class="bx bxl-instagram-alt" aria-hidden="true"></i>
             </a>
@@ -49,10 +52,10 @@
             </a>
           </div>
 
-          <a href="https://drive.google.com/file/d/1jV2I1cLwFIdr12-cGtdEvhwZViJmerSn/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-cv">Curriculum Vitae</a>
+          <a href="https://drive.google.com/file/d/1jV2I1cLwFIdr12-cGtdEvhwZViJmerSn/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-cv" data-anim>Curriculum Vitae</a>
         </div>
 
-        <div class="home-visual">
+        <div class="home-visual" data-anim="down">
           <button type="button" id="lanyard" class="lanyard" aria-label="Swing the ID card">
             <span class="lanyard__swing">
               <span class="lanyard__strap" aria-hidden="true"></span>
@@ -70,7 +73,7 @@
 
     <section id="about" class="section section--about">
       <div class="section-inner about-grid">
-        <div class="about-photo-wrap">
+        <div class="about-photo-wrap" data-anim="left">
           <button type="button" id="photoCycle" class="photo-stack" aria-label="Show next photo">
             <span class="photo-card" data-pos="0">
               <img src="assets/imgs/a2-crop.webp" alt="Angela Nazareta in clear glasses, close-up selfie" width="1200" height="800" style="object-position: 50% 45%" draggable="false">
@@ -89,21 +92,21 @@
         </div>
 
         <div class="about-content">
-          <h2 class="section-title">About Me</h2>
-          <h3 class="about-lead">Hi there, welcome to my website! I'm Angela, a passionate web developer who enjoys learning new technologies and solving problems with code!</h3>
-          <p>This website is my personal blog where I share my passion for Web Development, with a strong focus on Frontend.</p>
-          <p>I love building clean, responsive, and user-friendly interfaces that bring ideas to life in the browser. I created this space not only to document what I’ve learned, but also to connect with others who share the same enthusiasm for the web. Whether you're a fellow developer, a recruiter, or someone curious about frontend development, I hope my posts offer you insights and inspiration.</p>
-          <p>If you’re looking for someone passionate about frontend development and always eager to grow, feel free to reach out. Let’s connect!</p>
+          <h2 class="section-title" data-anim>About Me</h2>
+          <h3 class="about-lead" data-anim>Hi there, welcome to my website! I'm Angela, a passionate web developer who enjoys learning new technologies and solving problems with code!</h3>
+          <p data-anim>This website is my personal blog where I share my passion for Web Development, with a strong focus on Frontend.</p>
+          <p data-anim>I love building clean, responsive, and user-friendly interfaces that bring ideas to life in the browser. I created this space not only to document what I’ve learned, but also to connect with others who share the same enthusiasm for the web. Whether you're a fellow developer, a recruiter, or someone curious about frontend development, I hope my posts offer you insights and inspiration.</p>
+          <p data-anim>If you’re looking for someone passionate about frontend development and always eager to grow, feel free to reach out. Let’s connect!</p>
         </div>
 
         <div class="about-education">
-          <h2 class="section-title">Education</h2>
+          <h2 class="section-title" data-anim>Education</h2>
           <ol class="edu-timeline">
-            <li class="edu-item">
+            <li class="edu-item" data-anim>
               <span class="edu-school">SMAN 93 Jakarta (MIPA)</span>
               <span class="edu-year">2018 - 2022</span>
             </li>
-            <li class="edu-item">
+            <li class="edu-item" data-anim>
               <span class="edu-school">Universitas Indraprasta PGRI<br>Teknik Informatika</span>
               <span class="edu-year">2022 - 2026</span>
             </li>
@@ -114,16 +117,16 @@
 
     <section id="project" class="section section--project">
       <div class="section-inner project-inner">
-        <h2 class="section-title">My Project</h2>
-        <p class="project-intro">If you’re looking for someone passionate about frontend development and always eager to grow, feel free to reach out. Let’s connect!</p>
+        <h2 class="section-title" data-anim>My Project</h2>
+        <p class="project-intro" data-anim>If you’re looking for someone passionate about frontend development and always eager to grow, feel free to reach out. Let’s connect!</p>
 
-        <div id="projectFilters" class="filters" role="group" aria-label="Filter projects by category">
+        <div id="projectFilters" class="filters" data-anim role="group" aria-label="Filter projects by category">
           <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="pill" data-filter="website" aria-pressed="false">Website</button>
           <button type="button" class="pill" data-filter="data" aria-pressed="false">Data Analyst</button>
         </div>
 
-        <div id="carousel" class="carousel">
+        <div id="carousel" class="carousel" data-anim>
           <button type="button" class="carousel-btn carousel-btn--prev" data-prev aria-label="Previous project">
             <span class="carousel-tri carousel-tri--prev" aria-hidden="true"></span>
           </button>
@@ -181,8 +184,8 @@
     <section id="certificate" class="section section--certificate">
       <div class="section-inner">
         <div class="cert-header">
-          <h2 class="section-title">Certificate</h2>
-          <div id="certFilters" class="filters" role="group" aria-label="Filter certificates by category">
+          <h2 class="section-title" data-anim>Certificate</h2>
+          <div id="certFilters" class="filters" data-anim role="group" aria-label="Filter certificates by category">
             <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="pill" data-filter="training" aria-pressed="false">Pelatihan</button>
             <button type="button" class="pill" data-filter="webinar" aria-pressed="false">Webinar</button>
@@ -190,7 +193,7 @@
         </div>
 
         <div id="certGrid" class="cert-grid">
-          <a class="cert-card" data-category="webinar" href="assets/certs/webinar-content-creator.jpg" target="_blank" rel="noopener noreferrer">
+          <a class="cert-card" data-anim data-category="webinar" href="assets/certs/webinar-content-creator.jpg" target="_blank" rel="noopener noreferrer">
             <div class="cert-media">
               <img src="assets/imgs/certs/webinar-content-creator.webp" alt="Certificate: Kuliah Sambil Berkarya" width="1200" height="849">
               <span class="broken-fallback" aria-hidden="true">Image could not load</span>
@@ -203,7 +206,7 @@
             </div>
           </a>
 
-          <a class="cert-card" data-category="training" href="assets/certs/laporan-keuangan.pdf" target="_blank" rel="noopener noreferrer">
+          <a class="cert-card" data-anim data-category="training" href="assets/certs/laporan-keuangan.pdf" target="_blank" rel="noopener noreferrer">
             <div class="cert-media">
               <img src="assets/imgs/certs/laporan-keuangan.webp" alt="Certificate: Penyusunan Laporan Keuangan Perusahaan" width="1200" height="1067">
               <span class="broken-fallback" aria-hidden="true">Image could not load</span>
@@ -216,7 +219,7 @@
             </div>
           </a>
 
-          <a class="cert-card" data-category="training" href="assets/certs/asean-data-science.pdf" target="_blank" rel="noopener noreferrer">
+          <a class="cert-card" data-anim data-category="training" href="assets/certs/asean-data-science.pdf" target="_blank" rel="noopener noreferrer">
             <div class="cert-media">
               <img src="assets/imgs/certs/asean-data-science.webp" alt="Certificate: ASEAN Data Science Explorers 2024 Enablement Session" width="1200" height="849">
               <span class="broken-fallback" aria-hidden="true">Image could not load</span>
