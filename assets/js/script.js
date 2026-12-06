@@ -698,11 +698,11 @@ function initGallery(root) {
     btn.className = 'gallery__thumb';
     btn.setAttribute('aria-label', shot.dataset.title);
     const img = document.createElement('img');
-    const full = shot.querySelector('img').getAttribute('src');
-    img.src = full.replace('/hris/', '/hris/thumbs/');
+    const main = shot.querySelector('img');
+    img.src = main.getAttribute('src').replace(/\/([^/]+)$/, '/thumbs/$1');
     img.alt = '';
     img.width = 320;
-    img.height = 180;
+    img.height = Math.round((320 * main.height) / main.width) || 180;
     img.loading = 'lazy';
     btn.appendChild(img);
     btn.addEventListener('click', () => show(i));

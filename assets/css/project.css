@@ -92,7 +92,7 @@
 .shot img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--shot-ratio, 16 / 9);
   background-color: var(--card-soft);
   border-radius: clamp(10px, calc(16 * var(--u)), 16px);
 }
@@ -115,7 +115,7 @@
 .shot .broken-fallback {
   position: absolute;
   inset: 0 0 auto 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--shot-ratio, 16 / 9);
   align-items: center;
   justify-content: center;
 }
@@ -219,7 +219,7 @@
 .gallery__thumb img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--shot-ratio, 16 / 9);
   border-radius: 8px;
 }
 

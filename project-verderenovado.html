@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <meta name="description" content="VerdeRenovado, an educational website about waste-processing machines. Screens, purpose and tech stack.">
+  <title>VerdeRenovado | Project | Angela Nazareta</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/project.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="detail">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html#home" class="brand">Portfolio AN.</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="siteNav" class="site-nav" aria-label="Primary">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#project" aria-current="true">Project</a>
+        <a href="index.html#certificate">Experience</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="section detail-hero" aria-label="Screens">
+      <div class="section-inner">
+        <a class="back-link" href="index.html?project=verderenovado#project" data-anim>Back to projects</a>
+
+        <div class="gallery" id="gallery" style="--shot-ratio: 16 / 10" data-anim>
+          <figure class="shot" data-title="Project cover">
+            <img src="assets/imgs/verderenovado/01-cover.webp" alt="Cover board: the VerdeRenovado title beside a laptop and a phone showing the home page, with HTML5, CSS3, JavaScript and Swiper chips" width="1600" height="1000" fetchpriority="high">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Project cover</strong>
+              <span>VerdeRenovado, an educational website about waste-processing machines.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="One layout, every screen">
+            <img src="assets/imgs/verderenovado/02-responsive.webp" alt="Desktop and two mobile screens showing the waste-processing machines section" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>One layout, every screen</strong>
+              <span>Desktop at 1440 px and mobile at 390 px side by side.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Light and dark mode">
+            <img src="assets/imgs/verderenovado/03-light-dark.webp" alt="Light and dark versions of the site on a laptop and a phone" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Light and dark mode</strong>
+              <span>One tap on the moon icon swaps the whole palette through CSS custom properties.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Pros and cons for every machine">
+            <img src="assets/imgs/verderenovado/04-detail-page.webp" alt="Detail page on a laptop and a phone with a pros and cons table for the waste shredder" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Pros and cons for every machine</strong>
+              <span>Each of the eight machines has a definition and a comparison table.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Small interactive details">
+            <img src="assets/imgs/verderenovado/05-interactions.webp" alt="Three browser windows showing flip cards, dark mode and the video slider" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Small interactive details</strong>
+              <span>Flip cards that reveal each machine, dark mode, and a video slider.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Case study summary">
+            <img src="assets/imgs/verderenovado/06-case-study.webp" alt="Case study board with the project facts, a green and navy palette, the Poppins typeface and the tech stack" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Case study summary</strong>
+              <span>A static site in Indonesian with two pages, plus its palette, typeface and tech stack.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Built to read on the go">
+            <img src="assets/imgs/verderenovado/07-mobile.webp" alt="Four phone screens showing the intro, dark mode, machine cards and comparison tables" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Built to read on the go</strong>
+              <span>Four mobile screens: intro, dark mode, machine cards and comparison tables.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-labelledby="projectTitle">
+      <div class="section-inner about-layout">
+        <div class="about-text">
+          <h1 id="projectTitle" class="detail-h2" data-anim>VerdeRenovado</h1>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is</h2>
+            <p class="detail-body">An educational website, written in Indonesian, about waste-processing machines. Visitors learn to sort waste, recycle and use less plastic, then meet eight machines, from home composters to industrial pyrolysis, with the pros and cons of each in a table. It is a static site with no backend, database or build step.</p>
+          </div>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is for</h2>
+            <p class="detail-body">To teach the basics of organic and inorganic waste, introduce waste-processing machines from household to industrial scale, compare what each one does well and badly, and encourage visitors to reduce, reuse and recycle.</p>
+          </div>
+        </div>
+
+        <aside class="stack-card" aria-labelledby="stackTitle" data-anim>
+          <h2 id="stackTitle" class="stack-card__title">Tech stack</h2>
+          <div class="stack-grid">
+            <dl class="kv-list">
+              <div><dt>Markup</dt><dd>HTML5, with tables for the comparisons and <code>&lt;video&gt;</code> for the tutorials</dd></div>
+              <div><dt>Styling</dt><dd>CSS3: card flip animation, dark theme through custom properties, 7 breakpoints</dd></div>
+              <div><dt>Logic</dt><dd>Vanilla JavaScript for the mobile menu, dark mode and scroll-spy</dd></div>
+              <div><dt>Slider</dt><dd>Swiper 9 for the video slider (CDN)</dd></div>
+              <div><dt>Icons</dt><dd>Boxicons 2.1.4 (CDN)</dd></div>
+              <div><dt>Scroll animation</dt><dd>ScrollReveal (CDN)</dd></div>
+              <div><dt>Font</dt><dd>Poppins from Google Fonts</dd></div>
+              <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
+              <div><dt>Not used</dt><dd>Framework, bundler, backend or database</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-label="More projects">
+      <div class="section-inner">
+        <div class="detail-end" data-anim>
+          <a class="btn-cv" href="index.html?project=verderenovado#project">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 | @aglnzrt</p>
+  </footer>
+</body>
+</html>
