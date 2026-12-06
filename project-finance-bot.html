@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <meta name="description" content="Finance Assistant Bot, a Telegram bot for personal bookkeeping built with n8n. Screens, purpose and tech stack.">
+  <title>Finance Assistant Bot | Project | Angela Nazareta</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/project.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="detail">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html#home" class="brand">Portfolio AN.</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="siteNav" class="site-nav" aria-label="Primary">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#project" aria-current="true">Project</a>
+        <a href="index.html#certificate">Experience</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="section detail-hero" aria-label="Screens">
+      <div class="section-inner">
+        <a class="back-link" href="index.html?project=finance-bot#project" data-anim>Back to projects</a>
+
+        <div class="gallery" id="gallery" style="--shot-ratio: 16 / 10" data-anim>
+          <figure class="shot" data-title="Project cover">
+            <img src="assets/imgs/finance-bot/01-cover.webp" alt="Cover board: the Finance Assistant Bot title beside an n8n canvas, a Telegram window and a phone, with Telegram, n8n, Gemini and Google Sheets chips" width="1600" height="1000" fetchpriority="high">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Project cover</strong>
+              <span>Finance Assistant Bot, a Telegram bot that keeps your books, built with n8n.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="One menu, four modes">
+            <img src="assets/imgs/finance-bot/02-main-menu.webp" alt="Telegram window showing the main menu with four inline buttons and the Income mode prompt" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>One menu, four modes</strong>
+              <span>Income, Expenses, Summary and Bot, chosen with inline buttons.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Log income by text or photo">
+            <img src="assets/imgs/finance-bot/03-income.webp" alt="Income mode in Telegram with a text entry and a payslip photo, next to the resulting rows in Google Sheets" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Log income by text or photo</strong>
+              <span>Type a sentence or send a payslip. Gemini reads the take-home amount, source and date.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Log expenses and sort them">
+            <img src="assets/imgs/finance-bot/04-expenses.webp" alt="Expenses mode in Telegram with a text entry and a receipt photo, next to the expense sheet with categories" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Log expenses and sort them</strong>
+              <span>Text or receipt photo, saved with one of eight categories.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Summary, analysis and chat">
+            <img src="assets/imgs/finance-bot/05-summary-chatbot.webp" alt="Three phone screens showing a monthly summary, the AI analysis and a chat about spending" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Summary, analysis and chat</strong>
+              <span>A monthly summary with advice, and a chatbot that answers from the real data.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="The n8n workflow">
+            <img src="assets/imgs/finance-bot/06-workflow.webp" alt="n8n canvases showing the whole workflow, the routing and the income and summary flows" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>The n8n workflow</strong>
+              <span>One Telegram trigger, a state check, and a separate flow for each mode.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Reusable summary tool">
+            <img src="assets/imgs/finance-bot/07-tool.webp" alt="n8n canvases showing the get_summary sub-workflow, the chatbot agent and the exit flow" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Reusable summary tool</strong>
+              <span>The get_summary sub-workflow is a tool the chatbot agent calls on demand.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Case study summary">
+            <img src="assets/imgs/finance-bot/08-case-study.webp" alt="Case study board with the project facts, tech stack, sheet structure and chat state" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Case study summary</strong>
+              <span>Four modes, a Google Sheets database and no server of its own.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-labelledby="projectTitle">
+      <div class="section-inner about-layout">
+        <div class="about-text">
+          <h1 id="projectTitle" class="detail-h2" data-anim>Finance Assistant Bot</h1>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is</h2>
+            <p class="detail-body">A Telegram bot for personal bookkeeping. You log income and expenses by typing a sentence or sending a photo of a payslip or receipt, ask for a monthly summary, and chat with an AI about your money. Everything happens in one chat. It runs on n8n with Google Gemini, and the data lives in Google Sheets, so there is no server of its own.</p>
+          </div>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is for</h2>
+            <p class="detail-body">To make bookkeeping as easy as sending a message, so it actually gets done. The bot turns everyday text and photos into tidy rows, sorts each expense into a category, and gives a monthly summary with advice. The chatbot answers questions from the real data in the spreadsheet.</p>
+          </div>
+        </div>
+
+        <aside class="stack-card" aria-labelledby="stackTitle" data-anim>
+          <h2 id="stackTitle" class="stack-card__title">Tech stack</h2>
+          <div class="stack-grid">
+            <dl class="kv-list">
+              <div><dt>Interface</dt><dd>Telegram bot with inline keyboard buttons</dd></div>
+              <div><dt>Automation</dt><dd>n8n: trigger, routing and orchestration of every node</dd></div>
+              <div><dt>AI</dt><dd>Google Gemini, reading text and images, sorting categories, writing analysis and chat replies</dd></div>
+              <div><dt>Agent</dt><dd>n8n AI Agent with Simple Memory for the chatbot</dd></div>
+              <div><dt>Database</dt><dd>Google Sheets, two sheets: <code>income</code> and <code>expense</code></dd></div>
+              <div><dt>Logic</dt><dd>JavaScript in n8n Code nodes for parsing, date filters and totals</dd></div>
+              <div><dt>Reuse</dt><dd>A <code>get_summary</code> sub-workflow used as an agent tool</dd></div>
+              <div><dt>State</dt><dd>n8n workflow static data, one mode per chat</dd></div>
+              <div><dt>Not used</dt><dd>Own server, separate database or web framework</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-label="More projects">
+      <div class="section-inner">
+        <div class="detail-end" data-anim>
+          <a class="btn-cv" href="index.html?project=finance-bot#project">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 | @aglnzrt</p>
+  </footer>
+</body>
+</html>
