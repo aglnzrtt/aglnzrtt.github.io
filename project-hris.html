@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <meta name="description" content="Sanctuary HRIS, a web application for employee attendance with face recognition and GPS checks. Screens, purpose and tech stack.">
+  <title>Sanctuary HRIS | Project | Angela Nazareta</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/project.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="detail">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html#home" class="brand">Portfolio AN.</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="siteNav" class="site-nav" aria-label="Primary">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#project" aria-current="true">Project</a>
+        <a href="index.html#certificate">Experience</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="section detail-hero" aria-label="Screens">
+      <div class="section-inner">
+        <a class="back-link" href="index.html?project=hris#project" data-anim>Back to projects</a>
+
+        <div class="gallery" id="gallery" data-anim>
+          <figure class="shot" data-title="Sanctuary HRIS overview">
+            <img src="assets/imgs/hris/00-hero.webp" alt="Sanctuary HRIS cover: attendance management for a gaming house, verified by face recognition and GPS, with five-level role-based access. Built with Vanilla JS, face-api.js, Geolocation, JWT and RBAC, and a REST API." width="1600" height="900" fetchpriority="high">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Sanctuary HRIS overview</strong>
+              <span>Attendance management for a gaming house, verified by face recognition and GPS.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Secure sign-in with JWT sessions">
+            <img src="assets/imgs/hris/01-login.webp" alt="Sign-in screen with email and password fields" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Secure sign-in with JWT sessions</strong>
+              <span>Email and password login. The role in the token decides which dashboard and sidebar each user sees.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Company overview at a glance">
+            <img src="assets/imgs/hris/02-dashboard-clevel.webp" alt="C-Level dashboard with total employees, divisions and teams, and today's attendance tables" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Company overview at a glance</strong>
+              <span>Headcount, divisions and teams, plus today's attendance and leave activity for managers and staff.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Clock in with your face">
+            <img src="assets/imgs/hris/03-staff-dashboard.webp" alt="Staff dashboard with the session card, upcoming shift and leave quota" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Clock in with your face</strong>
+              <span>A personal dashboard with the session card, upcoming shift, leave quota and team birthdays.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Monthly attendance, fully audited">
+            <img src="assets/imgs/hris/04-attendance-report.webp" alt="Monthly attendance report table with present, late, absent and invalid counts per employee" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Monthly attendance, fully audited</strong>
+              <span>Present, late, absent and invalid counts per employee, session completion rates, and XLSX or PDF export.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Employee directory and accounts">
+            <img src="assets/imgs/hris/05-employee-management.webp" alt="Employee management screen with summary cards and the employee directory" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Employee directory and accounts</strong>
+              <span>Search and filter by role and status, create accounts, and manage face samples for biometric clock-in.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Leave requests with a clear approval chain">
+            <img src="assets/imgs/hris/06-leave-request.webp" alt="Leave request list with type and approval status for each request" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Leave requests with a clear approval chain</strong>
+              <span>Annual, sick, permit and leave of absence. Staff go to HRD, managers go to C-Level.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Leave quota and usage per year">
+            <img src="assets/imgs/hris/07-leave-report.webp" alt="Leave report table with total quota, days used and remaining balance per employee" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Leave quota and usage per year</strong>
+              <span>Total quota, annual and sick days used, remaining balance with color coding, pending and rejected counts.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Shift scheduling by calendar or Excel">
+            <img src="assets/imgs/hris/08-shift-schedule.webp" alt="Shift schedule creator with a monthly calendar" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Shift scheduling by calendar or Excel</strong>
+              <span>Pick people and dates, save in bulk, or import a spreadsheet. Past dates stay locked.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Shift report with overrides highlighted">
+            <img src="assets/imgs/hris/09-shift-report.webp" alt="Shift schedule report with day-off and override rows marked" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Shift report with overrides highlighted</strong>
+              <span>Day-off rows in grey, overrides in yellow, and a summary footer for each page.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Teams and their leaders">
+            <img src="assets/imgs/hris/10-team-hub.webp" alt="Team hub listing each team with its leader and member count" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Teams and their leaders</strong>
+              <span>Searchable team list with leader and member counts, plus team detail and editing.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Team attendance for managers">
+            <img src="assets/imgs/hris/11-attendance-manager.webp" alt="Manager attendance screen with summary cards and a personal attendance table" width="1600" height="900" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Team attendance for managers</strong>
+              <span>Managers see staff and team leader sessions in one place, with status and validation results.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-labelledby="hrisTitle">
+      <div class="section-inner about-layout">
+        <div class="about-text">
+          <h1 id="hrisTitle" class="detail-h2" data-anim>Sanctuary HRIS</h1>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is</h2>
+            <p class="detail-body">A web application for managing employee attendance at a gaming house, a game streaming studio that runs around the clock. Staff clock in with face recognition and a GPS check, managers schedule shifts and approve leave, and leadership gets monthly reports they can export.</p>
+          </div>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is for</h2>
+            <p class="detail-body">Shifts rotate day and night, so a normal time sheet does not fit. The goal is to confirm that the right person is at the office, build rotating schedules without doing each one by hand, send leave requests to the right approver, and give management a monthly record they can audit.</p>
+          </div>
+        </div>
+
+        <aside class="stack-card" aria-labelledby="stackTitle" data-anim>
+          <h2 id="stackTitle" class="stack-card__title">Tech stack</h2>
+          <div class="stack-grid">
+          <div class="stack-col">
+            <h3>Frontend</h3>
+            <dl class="kv-list">
+              <div><dt>Markup and styling</dt><dd>HTML5, hand-written CSS (12 stylesheets, no CSS framework)</dd></div>
+              <div><dt>Logic</dt><dd>Vanilla JavaScript (ES5 style), <code>fetch</code> API, no framework and no build step</dd></div>
+              <div><dt>Face recognition</dt><dd>face-api.js 0.22 with SSD MobileNet v1, 68-point landmarks and the face recognition net (128-dimension embeddings)</dd></div>
+              <div><dt>Location</dt><dd>Browser Geolocation API and the Haversine formula</dd></div>
+              <div><dt>Camera</dt><dd><code>getUserMedia</code> for face capture in the browser</dd></div>
+              <div><dt>Auth</dt><dd>JWT stored in <code>localStorage</code>, sent as a Bearer header</dd></div>
+              <div><dt>Dev server</dt><dd>Small Node.js static server (port 3000) with a clean-URL route map and <code>.env</code> loading</dd></div>
+              <div><dt>Exports</dt><dd>Authenticated <code>fetch</code> to a blob download (XLSX and PDF)</dd></div>
+            </dl>
+          </div>
+          <div class="stack-col">
+            <h3>Backend (separate service)</h3>
+            <dl class="kv-list">
+              <div><dt>Language</dt><dd>PHP 8 (native, no framework) with PDO</dd></div>
+              <div><dt>Database</dt><dd>MySQL</dd></div>
+              <div><dt>Auth</dt><dd>JWT via <code>firebase/php-jwt</code></dd></div>
+              <div><dt>Structure</dt><dd>Route, thin Controller, thick Service, Model</dd></div>
+            </dl>
+          </div>
+        </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-label="More projects">
+      <div class="section-inner">
+        <div class="detail-end" data-anim>
+          <a class="btn-cv" href="index.html?project=hris#project">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 | @aglnzrt</p>
+  </footer>
+</body>
+</html>

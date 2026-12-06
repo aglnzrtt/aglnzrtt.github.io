@@ -658,6 +658,104 @@ function initPhotoStack(stack) {
   layout();
 }
 
+/*
+ * Galeri layar di halaman detail proyek. Tanpa JavaScript semua layar tampil
+ * bertumpuk; dengan JavaScript satu layar tampil dan sisanya dipilih lewat
+ * thumbnail, tombol sebelumnya/berikutnya, atau panah kiri/kanan.
+ */
+function initGallery(root) {
+  if (!root) return;
+  const shots = Array.from(root.querySelectorAll('.shot'));
+  if (shots.length < 2) return;
+
+  const nav = document.createElement('div');
+  nav.className = 'gallery__nav';
+  const strip = document.createElement('div');
+  strip.className = 'gallery__thumbs';
+  strip.setAttribute('role', 'group');
+  strip.setAttribute('aria-label', 'Choose a screen');
+  const status = document.createElement('p');
+  status.className = 'sr-only';
+  status.setAttribute('aria-live', 'polite');
+
+  function arrow(direction) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `gallery__btn gallery__btn--${direction}`;
+    btn.setAttribute('aria-label', direction === 'prev' ? 'Previous screen' : 'Next screen');
+    const tri = document.createElement('span');
+    tri.className = `carousel-tri carousel-tri--${direction}`;
+    tri.setAttribute('aria-hidden', 'true');
+    btn.appendChild(tri);
+    return btn;
+  }
+  const prev = arrow('prev');
+  const next = arrow('next');
+
+  const thumbs = shots.map((shot, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gallery__thumb';
+    btn.setAttribute('aria-label', shot.dataset.title);
+    const img = document.createElement('img');
+    const full = shot.querySelector('img').getAttribute('src');
+    img.src = full.replace('/hris/', '/hris/thumbs/');
+    img.alt = '';
+    img.width = 320;
+    img.height = 180;
+    img.loading = 'lazy';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => show(i));
+    strip.appendChild(btn);
+    return btn;
+  });
+
+  nav.append(prev, strip, next);
+  root.append(nav, status);
+  root.classList.add('is-enhanced');
+
+  let current = -1;
+  function show(i, { focus = false } = {}) {
+    const index = (i + shots.length) % shots.length;
+    const first = current === -1;
+    current = index;
+    shots.forEach((shot, n) => {
+      shot.hidden = n !== index;
+    });
+    thumbs.forEach((btn, n) => {
+      btn.setAttribute('aria-pressed', n === index ? 'true' : 'false');
+      btn.tabIndex = n === index ? 0 : -1;
+    });
+    const btn = thumbs[index];
+    strip.scrollTo({
+      left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2,
+      behavior: first || prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+    if (focus) btn.focus();
+    status.textContent = first ? '' : `${shots[index].dataset.title}, ${index + 1} of ${shots.length}`;
+  }
+
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  strip.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + 1, { focus: true });
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      show(current - 1, { focus: true });
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      show(0, { focus: true });
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      show(shots.length - 1, { focus: true });
+    }
+  });
+
+  show(0);
+}
+
 function initFilter(group, onChange) {
   if (!group) return;
   const buttons = Array.from(group.querySelectorAll('[data-filter]'));
@@ -737,6 +835,16 @@ function initCarousel(root) {
 
   render('');
 
+  // ?project=<slug> (dipakai tautan "kembali" dari halaman detail) membuka kartu itu
+  const wanted = new URLSearchParams(window.location.search).get('project');
+  if (wanted) {
+    const at = getMatching().matching.findIndex((c) => c.dataset.slug === wanted);
+    if (at > 0) {
+      index = at;
+      render('');
+    }
+  }
+
   return {
     setCategory(category) {
       currentCategory = category || 'all';
@@ -775,6 +883,7 @@ function initCertificates(root) {
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initMenu();
+  initGallery(document.getElementById('gallery'));
   initSectionAnimations();
   initTypedName(document.querySelector('.home-name'));
   initLanyard(document.getElementById('lanyard'));
