@@ -1,0 +1,361 @@
+/* Halaman detail proyek (project-hris.html).
+   Memakai token dan komponen dari style.css: header, pill, tombol, footer.
+   Warna hanya dari palet situs: latar krem, pink kartu, timeline biru dan pink muda. */
+
+.detail .section-inner {
+  padding-top: clamp(28px, calc(56 * var(--u)), 56px);
+  padding-bottom: clamp(28px, calc(56 * var(--u)), 56px);
+}
+
+.detail .detail-hero .section-inner {
+  padding-top: clamp(12px, calc(24 * var(--u)), 24px);
+}
+
+.detail-hero + .detail-section .section-inner {
+  padding-top: clamp(24px, calc(40 * var(--u)), 40px);
+}
+
+/* Tautan kembali: segitiga kecil sama seperti tombol panah carousel */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--text);
+  font-size: clamp(15px, calc(20 * var(--u)), 20px);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 11px 7px 0;
+  border-color: transparent var(--year) transparent transparent;
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.back-link:hover::before {
+  transform: translateX(-3px);
+}
+
+/* Judul dan isi bagian */
+.detail-h2 {
+  margin: 0 0 clamp(14px, calc(24 * var(--u)), 24px);
+  color: var(--title);
+  font-size: clamp(30px, calc(56 * var(--u)), 56px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.detail-body {
+  margin: 0 0 clamp(12px, calc(18 * var(--u)), 18px);
+  max-width: 44em;
+  font-size: clamp(15px, calc(21 * var(--u)), 21px);
+  line-height: 1.6;
+}
+
+.detail code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: var(--card-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+/* Galeri layar */
+.gallery {
+  width: min(100%, clamp(320px, calc(1000 * var(--u)), 1000px));
+  margin-inline: auto;
+  padding: clamp(12px, calc(24 * var(--u)), 24px);
+  background-color: var(--card);
+  border-radius: clamp(16px, calc(25 * var(--u)), 25px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.shot {
+  position: relative;
+  margin: 0;
+}
+
+.shot + .shot {
+  margin-top: clamp(20px, calc(32 * var(--u)), 32px);
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background-color: var(--card-soft);
+  border-radius: clamp(10px, calc(16 * var(--u)), 16px);
+}
+
+.shot figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: clamp(10px, calc(16 * var(--u)), 16px);
+  padding: 0 clamp(2px, calc(8 * var(--u)), 8px);
+  font-size: clamp(14px, calc(19 * var(--u)), 19px);
+  line-height: 1.5;
+}
+
+.shot figcaption strong {
+  font-size: clamp(16px, calc(24 * var(--u)), 24px);
+  line-height: 1.25;
+}
+
+.shot .broken-fallback {
+  position: absolute;
+  inset: 0 0 auto 0;
+  aspect-ratio: 16 / 9;
+  align-items: center;
+  justify-content: center;
+}
+
+.shot.has-broken-image .broken-fallback {
+  display: flex;
+}
+
+/* Di layar lebar teks di dalam gambar sudah terbaca, jadi caption hanya untuk pembaca layar;
+   di layar sempit teks gambar mengecil sehingga caption ditampilkan. */
+@media (min-width: 901px) {
+  .shot figcaption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Dengan JavaScript: satu layar tampil, sisanya lewat thumbnail */
+.gallery.is-enhanced .shot[hidden] {
+  display: none;
+}
+
+.gallery.is-enhanced .shot + .shot {
+  margin-top: 0;
+}
+
+.gallery__nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, calc(16 * var(--u)), 16px);
+  margin-top: clamp(14px, calc(22 * var(--u)), 22px);
+}
+
+.gallery__btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--card-soft);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.gallery__btn:hover {
+  background-color: var(--white);
+  transform: scale(1.06);
+}
+
+.gallery__btn:active {
+  transform: scale(0.96);
+}
+
+.gallery__btn .carousel-tri {
+  border-width: 9px 14px 9px 0;
+}
+
+.gallery__btn--next .carousel-tri {
+  border-width: 9px 0 9px 14px;
+  border-color: transparent transparent transparent var(--year);
+}
+
+.gallery__btn--prev .carousel-tri {
+  border-color: transparent var(--year) transparent transparent;
+}
+
+.gallery__thumbs {
+  position: relative;
+  display: flex;
+  gap: clamp(8px, calc(12 * var(--u)), 12px);
+  padding: 6px 4px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__thumb {
+  flex: 0 0 clamp(96px, calc(150 * var(--u)), 150px);
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: none;
+  overflow: hidden;
+  opacity: 0.62;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery__thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+}
+
+.gallery__thumb:hover {
+  opacity: 0.9;
+}
+
+.gallery__thumb[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Tech stack: kartu di kolom kanan */
+.stack-card {
+  padding: clamp(20px, calc(36 * var(--u)), 36px) clamp(20px, calc(40 * var(--u)), 40px);
+  background-color: var(--card);
+  border-radius: clamp(16px, calc(25 * var(--u)), 25px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.stack-card__title {
+  margin: 0 0 clamp(8px, calc(16 * var(--u)), 16px);
+  font-size: clamp(26px, calc(40 * var(--u)), 40px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.stack-grid {
+  display: grid;
+  gap: clamp(16px, calc(28 * var(--u)), 28px);
+}
+
+.stack-col h3 {
+  margin: 0 0 clamp(8px, calc(14 * var(--u)), 14px);
+  font-size: clamp(18px, calc(28 * var(--u)), 28px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.kv-list {
+  margin: 0;
+}
+
+.kv-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: clamp(10px, calc(20 * var(--u)), 20px);
+  padding: clamp(10px, calc(16 * var(--u)), 16px) 0;
+  border-bottom: clamp(2px, calc(3 * var(--u)), 3px) solid var(--card-soft);
+}
+
+.kv-list > div:last-child {
+  border-bottom: 0;
+}
+
+.kv-list dt {
+  font-size: clamp(14px, calc(19 * var(--u)), 19px);
+  font-weight: 700;
+}
+
+.kv-list dd {
+  margin: 0;
+  font-size: clamp(14px, calc(19 * var(--u)), 19px);
+  line-height: 1.5;
+}
+
+.detail-end {
+  margin-top: clamp(28px, calc(48 * var(--u)), 48px);
+}
+
+/* Animasi pergantian layar di galeri */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .gallery.is-enhanced .shot:not([hidden]) {
+    animation: shotFade 0.35s ease;
+  }
+}
+
+@keyframes shotFade {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-link::before,
+  .gallery__btn,
+  .gallery__thumb {
+    transition: none !important;
+  }
+}
+
+/* Penjelasan di kiri (atas ke bawah), kartu tech stack di kanan */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, calc(64 * var(--u)), 64px);
+  align-items: start;
+}
+
+.about-block + .about-block {
+  margin-top: clamp(20px, calc(36 * var(--u)), 36px);
+}
+
+.about-label {
+  margin: 0 0 clamp(8px, calc(14 * var(--u)), 14px);
+  color: var(--year);
+  font-size: clamp(18px, calc(28 * var(--u)), 28px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.about-block .detail-body {
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  /* minmax(0, ...) supaya kolom tidak melebar oleh isinya */
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery {
+    width: 100%;
+  }
+
+  .gallery__thumb {
+    flex-basis: 104px;
+  }
+}
+
+@media (max-width: 760px) {
+  .kv-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

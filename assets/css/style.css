@@ -470,6 +470,9 @@ button:disabled {
   .home-name {
     animation: none !important;
   }
+  .project-card--link {
+    transition: none !important;
+  }
   .site-nav,
   .nav-toggle__bars,
   .nav-toggle__bars::before,
@@ -842,7 +845,8 @@ html:not(.js) .carousel-stage {
 .project-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 914 / 350;
+  /* 2:1 memuat sampul 16:9 tanpa memotong judulnya */
+  aspect-ratio: 2 / 1;
   background-color: var(--card-soft);
   border-radius: clamp(12px, calc(18 * var(--u)), 18px);
   margin-bottom: clamp(32px, calc(44 * var(--u)), 44px);
@@ -894,6 +898,45 @@ html:not(.js) .carousel-stage {
   font-weight: 700;
   text-decoration: none;
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+/* Seluruh kartu bisa diklik lewat tautan utama (area klik dilebarkan dengan ::after);
+   satu tautan di dalam kartu. */
+.project-card--link {
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card--link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.2);
+}
+
+.project-link--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project-card--link .project-link--primary {
+  border-radius: 12px;
+}
+
+/* transform pada tautan ini akan menjadikannya acuan posisi ::after dan mengecilkan area klik kartu */
+.project-card--link .project-link--primary:hover,
+.project-card--link .project-link--primary:active {
+  transform: none;
+}
+
+.project-link--primary:focus-visible {
+  outline: none;
+}
+
+.project-link--primary:focus-visible::after {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+  border-radius: clamp(16px, calc(25 * var(--u)), 25px);
 }
 
 .project-link:hover {
