@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="only light">
+  <meta name="description" content="Supermarket Sales Dashboard, an interactive Excel dashboard built with pivot tables, slicers and charts. Screens, purpose and tech stack.">
+  <title>Supermarket Sales Dashboard | Project | Angela Nazareta</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/project.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body class="detail">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html#home" class="brand">Portfolio AN.</a>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+      <nav id="siteNav" class="site-nav" aria-label="Primary">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#project" aria-current="true">Project</a>
+        <a href="index.html#certificate">Experience</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="section detail-hero" aria-label="Screens">
+      <div class="section-inner">
+        <a class="back-link" href="index.html?project=data-analyst#project" data-anim>Back to projects</a>
+
+        <div class="gallery" id="gallery" style="--shot-ratio: 16 / 10" data-anim>
+          <figure class="shot" data-title="Project cover">
+            <img src="assets/imgs/data-analyst/01-cover.webp" alt="Cover board: the Supermarket Sales Dashboard title beside an Excel window showing KPI cards, slicers and four charts, with Excel, PivotTable, Slicer, Timeline and Charts chips" width="1600" height="1000" fetchpriority="high">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Project cover</strong>
+              <span>Supermarket Sales Dashboard, an interactive Excel dashboard for 1,000 supermarket invoices.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="The dashboard">
+            <img src="assets/imgs/data-analyst/02-dashboard.webp" alt="Excel window with the full sales dashboard: slicers on the left, a timeline, a line chart, a column chart, a pie chart and a bar chart" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>The dashboard</strong>
+              <span>One sheet with slicers, four KPI cards and four charts.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="KPI cards">
+            <img src="assets/imgs/data-analyst/03-kpis.webp" alt="Four KPI cards showing total sales, units sold, sales after tax and average rating, with the GETPIVOTDATA formulas used to read them" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>KPI cards</strong>
+              <span>Total sales, units sold, sales after tax and average rating, each read from a pivot table.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Four charts">
+            <img src="assets/imgs/data-analyst/04-charts.webp" alt="Four charts: a line chart of monthly sales, a column chart of product sales, a pie chart of payment methods and a bar chart of rating per city" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Four charts</strong>
+              <span>Monthly sales, product sales, payment method and rating per city.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Slicers and timeline">
+            <img src="assets/imgs/data-analyst/05-slicers.webp" alt="Slicers for city, customer type, product line and payment next to a table comparing all payments with Ewallet only" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Slicers and timeline</strong>
+              <span>Pick or clear a slicer and every number and chart updates.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Data and pivots">
+            <img src="assets/imgs/data-analyst/06-data-flow.webp" alt="Excerpt of the Sheet1 data table beside a three-step flow: Sheet1, Analisis Pivot and the dashboard" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Data and pivots</strong>
+              <span>One data sheet feeds eight pivot tables, which feed the dashboard.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot" data-title="Case study summary">
+            <img src="assets/imgs/data-analyst/07-case-study.webp" alt="Case study board with the project facts, the tools used, the fields used and the measures" width="1600" height="1000" loading="lazy">
+            <span class="broken-fallback" aria-hidden="true">Image could not load</span>
+            <figcaption>
+              <strong>Case study summary</strong>
+              <span>One workbook with three sheets, eight pivot tables and four charts.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-labelledby="projectTitle">
+      <div class="section-inner about-layout">
+        <div class="about-text">
+          <h1 id="projectTitle" class="detail-h2" data-anim>Supermarket Sales Dashboard</h1>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is</h2>
+            <p class="detail-body">An interactive sales dashboard built in Microsoft Excel from 1,000 supermarket invoices. Four KPI cards show total sales, units sold, sales after tax and average rating, and four charts show sales by month and by product line, payment methods and ratings per city. Slicers and a timeline filter everything at once.</p>
+          </div>
+          <div class="about-block" data-anim>
+            <h2 class="about-label">What it is for</h2>
+            <p class="detail-body">To turn a long table of invoices into something a manager can read at a glance and explore without writing a formula: pick a city, customer type, product line or payment method and watch every number and chart update.</p>
+          </div>
+        </div>
+
+        <aside class="stack-card" aria-labelledby="stackTitle" data-anim>
+          <h2 id="stackTitle" class="stack-card__title">Tech stack</h2>
+          <div class="stack-grid">
+            <dl class="kv-list">
+              <div><dt>Tool</dt><dd>Microsoft Excel</dd></div>
+              <div><dt>Data</dt><dd>One sheet of 1,000 invoices in 17 columns</dd></div>
+              <div><dt>Analysis</dt><dd>8 PivotTables on one source: sum of total, quantity and cogs, average rating, count of payments</dd></div>
+              <div><dt>Interactivity</dt><dd>4 slicers (City, Customer type, Product line, Payment) and a Sales Periode timeline</dd></div>
+              <div><dt>Charts</dt><dd>Line, column, pie and bar PivotCharts</dd></div>
+              <div><dt>KPI cards</dt><dd><code>GETPIVOTDATA</code> formulas that read the pivot tables</dd></div>
+              <div><dt>Not used</dt><dd>Macros, external data or add-ins</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section detail-section" aria-label="More projects">
+      <div class="section-inner">
+        <div class="detail-end" data-anim>
+          <a class="btn-cv" href="index.html?project=data-analyst#project">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Copyright &copy; 2026 | @aglnzrt</p>
+  </footer>
+</body>
+</html>
